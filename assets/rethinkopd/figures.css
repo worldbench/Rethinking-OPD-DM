@@ -1,0 +1,54 @@
+/* Unboxed, larger single-row institutional logo strip & section result headings */
+.research-page .institution-logos {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0 12px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.research-page .institution-logo {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  transition: opacity .15s, transform .15s;
+}
+.research-page .institution-logo sup { color: #7a7a7a; font: 9px/1.2 var(--sans); margin-top: 1px; }
+.research-page .institution-logo img { display: block; height: 30px; width: auto; max-width: 100%; object-fit: contain; }
+.research-page .institution-logo .logo-nus { height: 31px; }
+.research-page .institution-logo .logo-polyu,
+.research-page .institution-logo .logo-cmu { height: 36px; }
+.research-page .institution-logo .logo-duke { height: 26px; filter: brightness(0); }
+.research-page .institution-logo .logo-uw { height: 31px; }
+.research-page .institution-logo .logo-hkust { height: 27px; filter: brightness(0); }
+.research-page .institution-logo .logo-unc { height: 32px; }
+.research-page .institution-logo .logo-ntu { height: 29px; }
+.research-page .institution-logo:hover { opacity: .75; transform: translateY(-1px); }
+
+.research-page .result-block { margin: 22px 0 26px; }
+.research-page .result-block > .result-heading { margin: 0 0 12px; padding: 0; font: 600 15.5px/1.4 var(--sans); color: var(--ink); text-wrap: balance; }
+.research-page .table-result { margin: 18px 0 0; }
+.research-page .table-result > .result-heading { font-size: 13px; margin-bottom: 8px; color: var(--ink-2); }
+
+.research-page .berkeley-logo-frame { display: block; position: relative; width: 98px; height: 28px; overflow: hidden; flex: none; }
+.research-page .institution-logo .berkeley-logo-frame img { position: absolute; width: 145px; height: 93px; max-width: none; left: -23.5px; top: -32.5px; }
+
+@media (max-width: 820px) {
+  .research-page .institution-logos { flex-wrap: wrap; justify-content: flex-start; gap: 12px 16px; }
+  .research-page .institution-logo img { height: 26px; }
+  .research-page .institution-logo .logo-polyu,
+  .research-page .institution-logo .logo-cmu { height: 30px; }
+  .research-page .institution-logo .logo-duke,
+  .research-page .institution-logo .logo-hkust { height: 23px; }
+  .research-page .berkeley-logo-frame { width: 86px; height: 24px; }
+  .research-page .institution-logo .berkeley-logo-frame img { width: 127px; height: 81px; left: -20.5px; top: -28.5px; }
+}

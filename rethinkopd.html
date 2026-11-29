@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights — mechanistic analysis of multi-teacher OPD across 13 routes and PrefixOPD (−44.5% active training time, +15.5% on the three-route editing diagnostic suite).">
+  <meta property="og:title" content="Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights">
+  <meta property="og:description" content="What transfers, what determines transfer, when distillation is worthwhile, and PrefixOPD.">
+  <meta property="og:type" content="website">
+  <title>Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</title>
+  <link rel="icon" type="image/svg+xml" href="assets/rethinkopd/icon.svg">
+  <link rel="stylesheet" href="assets_common/css/research-page.css">
+  <link rel="stylesheet" href="assets/rethinkopd/style.css">
+  <link rel="stylesheet" href="assets/rethinkopd/figures.css">
+  <script defer src="assets/rethinkopd/data.js"></script>
+  <script defer src="assets_common/js/research-charts.js"></script>
+  <script defer src="assets/rethinkopd/main.js"></script>
+</head>
+<body class="research-page opd-page">
+  <a class="skip-link" href="#study" data-zh="跳至正文">Skip to the study</a>
+
+  <!-- Official crisp brand SVG icons: arXiv, GitHub, Hugging Face -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+    <symbol id="icon-arxiv" viewBox="0 0 24 24">
+      <path fill="#b31b1b" d="M3.84 1.38a.92.92 0 0 0-.67 1.56l6.76 7.05-6.6 6.89a.92.92 0 1 0 1.33 1.28l6.58-6.86 6.82 7.12a.92.92 0 1 0 1.33-1.28l-6.83-7.13 6.32-6.6a.92.92 0 1 0-1.33-1.28l-6.31 6.58L4.5 1.66a.92.92 0 0 0-.66-.28Z"/>
+      <path fill="#6d6e71" opacity=".88" d="M19.86 1.54a1.05 1.05 0 0 0-.77.33L12.1 9.15l1.46 1.52 7.05-7.35a1.05 1.05 0 0 0-.75-1.78ZM10.48 10.85l-6.95 7.26a1.05 1.05 0 1 0 1.52 1.45l6.94-7.24-1.51-1.47Z"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+    </symbol>
+    <symbol id="icon-hf" viewBox="0 0 24 24">
+      <circle cx="12" cy="11.5" r="8.6" fill="#ffd21e" stroke="#202124" stroke-width="1.35"/>
+      <circle cx="9.2" cy="9.8" r="1.15" fill="#202124"/>
+      <circle cx="14.8" cy="9.8" r="1.15" fill="#202124"/>
+      <ellipse cx="7.4" cy="11.7" rx="1.25" ry=".75" fill="#ff9d00" opacity=".65"/>
+      <ellipse cx="16.6" cy="11.7" rx="1.25" ry=".75" fill="#ff9d00" opacity=".65"/>
+      <path d="M8.8 13.1c.8 1.55 2.05 2.2 3.2 2.2s2.4-.65 3.2-2.2" fill="none" stroke="#202124" stroke-width="1.35" stroke-linecap="round"/>
+      <path d="M4.2 15.2c-1.15-.1-1.95.6-1.85 1.6.1.9.95 1.65 2.2 1.95l2.75.6c.8.18 1.4-.35 1.35-1.15-.05-.75-.65-1.25-1.45-1.45l-1.5-.4" fill="#ffd21e" stroke="#202124" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.8 15.2c1.15-.1 1.95.6 1.85 1.6-.1.9-.95 1.65-2.2 1.95l-2.75.6c-.8.18-1.4-.35-1.35-1.15.05-.75.65-1.25 1.45-1.45l1.5-.4" fill="#ffd21e" stroke="#202124" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs></svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://worldbench.github.io/" aria-label="Worldbench home">Worldbench</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#study" data-zh="概览">Overview</a>
+        <a href="#transfer" data-zh="迁移现象">Transfer</a>
+        <a href="#mechanism" data-zh="底层机制">Mechanisms</a>
+        <a href="#prefixopd" data-zh="PrefixOPD">PrefixOPD</a>
+        <a href="#joint" data-zh="Joint RL">Joint RL</a>
+        <a href="#examples" data-zh="案例">Examples</a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-toggle" aria-label="Language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="zh" aria-pressed="false">中文</button>
+        </div>
+        <div class="more-research" id="more-research">
+          <button type="button" class="more-research-toggle" id="more-research-toggle" aria-expanded="false" aria-controls="more-research-links">
+            <span data-zh="更多研究">More research</span>
+            <svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <nav class="more-research-links" id="more-research-links" aria-label="More research" hidden>
+            <a href="https://diffusionopsd.github.io/" target="_blank" rel="noopener noreferrer"><span>DiffusionOPSD</span><span aria-hidden="true">↗</span></a>
+            <a href="https://danceopd.github.io/" target="_blank" rel="noopener noreferrer"><span>DanceOPD</span><span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="paper-title">
+        <h1 id="paper-title">Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</h1>
+        <p class="hero-subtitle" data-zh="扩散模型 On-Policy 蒸馏迁移了什么、由什么决定、何时值得蒸馏，以及基于轨迹动力学提出的非对称前缀蒸馏方法 PrefixOPD。">What does diffusion on-policy distillation transfer, what governs transfer, when is it worthwhile — and how <strong>PrefixOPD</strong> aligns supervision with trajectory dynamics.</p>
+
+        <p class="authors">
+          Wei Chow<sup>1</sup>, XiuYu Zhang<sup>1</sup>, Yuxiang Wei<sup>2</sup>, Bo Chen<sup>8</sup>, Yingshuo Wang<sup>3</sup>, Xian Sun<sup>4</sup>, Yifei Dong<sup>5</sup>, Xuan Zhang<sup>1</sup>, Meng Chu<sup>6</sup>, Pengyu Li<sup>1</sup>, Xin Li<sup>10</sup>, Dongyue Lu<sup>1</sup>, Alan Liang<sup>1</sup>, Ce Zhang<sup>7</sup>, Feng Cheng<sup>9</sup>, Jason Li<sup>10</sup>, Lingdong Kong<sup>1</sup>, Leigang Qu<sup>1,†</sup>, Tat&#8209;Seng Chua<sup>1</sup>
+        </p>
+
+        <div class="institution-logos" role="group" aria-label="Author affiliations">
+          <a class="institution-logo" href="https://www.nus.edu.sg/" target="_blank" rel="noopener" title="1 · National University of Singapore"><sup>1</sup><img src="assets_common/logos/nus.png" alt="National University of Singapore" class="logo-nus" decoding="async"></a>
+          <a class="institution-logo" href="https://www.polyu.edu.hk/" target="_blank" rel="noopener" title="2 · The Hong Kong Polytechnic University"><sup>2</sup><img src="assets_common/logos/polyu.png" alt="The Hong Kong Polytechnic University" class="logo-polyu" decoding="async"></a>
+          <a class="institution-logo" href="https://www.berkeley.edu/" target="_blank" rel="noopener" title="3 · University of California, Berkeley"><sup>3</sup><span class="berkeley-logo-frame"><img src="assets_common/logos/berkeley.png" alt="University of California, Berkeley" class="logo-berkeley" decoding="async"></span></a>
+          <a class="institution-logo" href="https://www.duke.edu/" target="_blank" rel="noopener" title="4 · Duke University"><sup>4</sup><img src="assets_common/logos/duke.svg" alt="Duke University" class="logo-duke" decoding="async"></a>
+          <a class="institution-logo" href="https://www.washington.edu/" target="_blank" rel="noopener" title="5 · University of Washington"><sup>5</sup><img src="assets_common/logos/uw.png" alt="University of Washington" class="logo-uw" decoding="async"></a>
+          <a class="institution-logo" href="https://hkust.edu.hk/" target="_blank" rel="noopener" title="6 · The Hong Kong University of Science and Technology"><sup>6</sup><img src="assets_common/logos/hkust.svg" alt="The Hong Kong University of Science and Technology" class="logo-hkust" decoding="async"></a>
+          <a class="institution-logo" href="https://www.cmu.edu/" target="_blank" rel="noopener" title="7 · Carnegie Mellon University"><sup>7</sup><img src="assets_common/logos/cmu.png" alt="Carnegie Mellon University" class="logo-cmu" decoding="async"></a>
+          <a class="institution-logo" href="https://www.unc.edu/" target="_blank" rel="noopener" title="9 · The University of North Carolina at Chapel Hill"><sup>9</sup><img src="assets_common/logos/unc.png" alt="The University of North Carolina at Chapel Hill" class="logo-unc" decoding="async"></a>
+          <a class="institution-logo" href="https://www.ntu.edu.sg/" target="_blank" rel="noopener" title="10 · Nanyang Technological University"><sup>10</sup><img src="assets_common/logos/ntu.png" alt="Nanyang Technological University" class="logo-ntu" decoding="async"></a>
+        </div>
+
+        <p class="affiliations-list">
+          <span><sup>1</sup>NUS</span>
+          <span><sup>2</sup>PolyU</span>
+          <span><sup>3</sup>UC Berkeley</span>
+          <span><sup>4</sup>Duke</span>
+          <span><sup>5</sup>UW</span>
+          <span><sup>6</sup>HKUST</span>
+          <span><sup>7</sup>CMU</span>
+          <span><sup>8</sup>Independent Research</span>
+          <span><sup>9</sup>UNC-Chapel Hill</span>
+          <span><sup>10</sup>NTU</span>
+          <span data-zh="· <sup>†</sup>通讯作者">· <sup>†</sup>Corresponding author</span>
+        </p>
+
+        <div class="resource-links">
+          <span class="resource-link primary manuscript-link" aria-disabled="true"><svg class="icon-arxiv" aria-hidden="true"><use href="#icon-arxiv"></use></svg><span data-zh="arXiv（即将发布）">arXiv · Coming soon</span></span>
+          <a class="resource-link" href="https://github.com/worldbench/Rethinking-OPD-DM" target="_blank" rel="noopener"><svg class="icon-github" aria-hidden="true"><use href="#icon-github"></use></svg><span data-zh="开源代码">Code</span></a>
+          <a class="resource-link" href="https://huggingface.co/WeiChow/Rethink-Model" target="_blank" rel="noopener"><svg class="icon-hf" aria-hidden="true"><use href="#icon-hf"></use></svg><span data-zh="模型权重 (78)">Models (78)</span></a>
+          <a class="resource-link" href="https://huggingface.co/datasets/WeiChow/Rethink-Train" target="_blank" rel="noopener"><svg class="icon-hf" aria-hidden="true"><use href="#icon-hf"></use></svg><span data-zh="训练数据 (33K)">Training Data (33K)</span></a>
+          <a class="resource-link" href="https://huggingface.co/datasets/WeiChow/Rethink-Bench" target="_blank" rel="noopener"><svg class="icon-hf" aria-hidden="true"><use href="#icon-hf"></use></svg><span data-zh="评测基准 (13 路线)">Benchmark (13 routes)</span></a>
+        </div>
+      </section>
+
+      <figure class="paper-figure" id="paper-figure-1">
+        <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_01.png" data-zoom-title="Figure 1 · Overview of diffusion on-policy distillation">
+          <img src="assets/rethinkopd/figures/fig_01.png" alt="Figure 1: Overview of diffusion on-policy distillation — budget flips winner, late steps carry transfer, unregulated single-route RL forgets, and PrefixOPD improves editing at lower cost" loading="eager" decoding="async">
+        </button>
+        <figcaption><strong data-zh="Figure 1 · 扩散模型 On-Policy 蒸馏全景概览。">Figure 1 · Overview of diffusion on-policy distillation.</strong> <span data-zh="(a) 切换等时间与等数据预算会翻转方法排名（17/52 路线赢家翻转）；(b) 更宽的晚期求解步长（5.75×）放大低噪声状态更新；(c) 无跨路线正则的窄域单路线 RL 教师在 12/12 编辑对上均导致 held-out 编辑退化；(d) PrefixOPD 以更低训练成本（−44.5% GPU-h）显著提升三路线编辑诊断套件（+15.5% 均值，+23.6% 结构保持，+28.7% 最弱准则）。点击图片可放大查看。">(a) Changing the budget reverses method rankings (17/52 flips). (b) 5.75× wider late solver steps amplify low-noise updates. (c) Narrow single-route RL without cross-route regularization degrades held-out editing in 12/12 pairs, whereas (d) <strong>PrefixOPD</strong> cuts active training time by 44.5% while improving the three-route editing diagnostic suite (+15.5% mean, +23.6% structure, +28.7% min). Click figure to zoom.</span></figcaption>
+      </figure>
+
+      <div class="headline-stats" aria-label="Key headline results">
+        <div class="stat-card"><b>−44.5%</b><span data-zh="PrefixOPD 活跃训练时间（8.6h vs. 15.5h），跳过 81.8% 编辑前向（9/11）">Active GPU-hours vs. DanceOPD (81.8% editing forwards skipped; 9 of 11)</span></div>
+        <div class="stat-card"><b>+15.5%</b><span data-zh="三路线编辑诊断套件均值提升（结构 +23.6%，最弱准则 +28.7%）">Three-route editing diagnostic gain (+23.6% structure, +28.7% edit min)</span></div>
+        <div class="stat-card"><b>+17.4%</b><span data-zh="等算力最高超越现有基线（全 8 路线编辑 +9.3%，T2I +3.7%），近半算力超越等数据 λ=2 外推">Lead over equal-compute baselines (+9.3% all-8 editing, +3.7% T2I; beats equal-data λ=2)</span></div>
+        <div class="stat-card"><b>r = 0.928</b><span data-zh="GPT-5.5 与 InternVL2.5-8B 跨评委结构相关性（32 模型 85.9% 两两一致，均排 PrefixOPD 第 1）">Cross-judge Structure Pearson r (85.9% pairwise agreement across 32 endpoints; PrefixOPD #1)</span></div>
+      </div>
+
+      <div class="article-layout">
+        <aside class="contents" aria-label="Contents">
+          <p class="contents-title" data-zh="目录">CONTENTS</p>
+          <a href="#study"><b data-zh="概览与问题建模">Overview &amp; Setup</b></a>
+          <a href="#transfer"><b data-zh="迁移了什么？">What Transfers?</b></a>
+          <a href="#mechanism"><b data-zh="什么决定迁移？">What Governs Transfer?</b></a>
+          <a href="#prefixopd"><b data-zh="PrefixOPD 方法与结果">PrefixOPD</b></a>
+          <a href="#joint"><b data-zh="何时值得蒸馏？">Distillation vs. Joint RL</b></a>
+          <a href="#examples"><b data-zh="匹配定性案例">Qualitative Examples</b></a>
+          <a href="#citation"><b data-zh="引用">Citation</b></a>
+        </aside>
+
+        <article>
+          <noscript><p class="no-js">Enable JavaScript to explore the interactive charts and image comparisons. Numerical data are available in <a href="assets/rethinkopd/data.json">data.json</a>.</p></noscript>
+
+          <!-- 00 / STUDY & METHOD OVERVIEW -->
+          <section class="article-section" id="study">
+            <div class="section-kicker" data-zh="00 / 研究概览">00 / OVERVIEW</div>
+            <h2 data-zh="研究框架与 PrefixOPD 总览">Problem setup &amp; overview</h2>
+            <p class="section-lead" data-zh="On-policy distillation（OPD）通过在学生自身生成的去噪轨迹上查询路由专家教师，将多个专用扩散模型整合到单一共享学生中。我们在 <strong>SD3.5-Medium</strong> 与 <strong>Z-Image</strong> 上系统覆盖 <strong>13 条评测路线</strong>（5 条文生图 T2I、4 条单图编辑 I2I、4 条多图组合 MI2I，含两条完全未见的 held-out 套件），系统研究了 <strong>DanceOPD</strong>、<strong>DiffusionOPD</strong> 与 <strong>Flow-OPD</strong> 的迁移现象、轨迹动力学机制与教师可迁移性，并据此提出非对称前缀蒸馏方法 <strong>PrefixOPD</strong>。">On-policy distillation consolidates diffusion specialists into one shared student by supervising the <strong>student’s own denoising trajectories</strong>. Across <strong>SD3.5-Medium</strong> and <strong>Z-Image</strong> on <strong>13 routes</strong> (5 T2I, 4 I2I, and 4 MI2I, including unseen held-out I2I and MI2I suites), we dissect DanceOPD, DiffusionOPD, and Flow-OPD through budget-controlled comparisons, trajectory interventions, temporal supervision, teacher-source audits, and direct joint RL — motivating <strong>PrefixOPD</strong>.</p>
+
+            <figure class="paper-figure" id="paper-figure-2">
+              <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_02.png" data-zoom-title="Figure 2 · Overview of multi-teacher distillation and PrefixOPD">
+                <img src="assets/rethinkopd/figures/fig_02.png" alt="Figure 2: Specialist teacher filtering, on-policy transfer, and PrefixOPD asymmetric timing, truncation, and extrapolation" decoding="async">
+              </button>
+              <figcaption><strong data-zh="Figure 2 · 多教师蒸馏与 PrefixOPD 总览。">Figure 2 · Overview of multi-teacher distillation and PrefixOPD.</strong> <span data-zh="(a) 按目标增益与跨路线保留率（规则 1 与规则 2）筛选专家教师；(b) 路由冻结教师在学生状态 zₖ 上提供速度监督；(c) PrefixOPD 结合非对称查询时刻（T2I 晚期低噪声 / I2I 第 1 步）、精确前缀截断（跳过 8 个后缀步）与基于初始化参考 S₀ 的目标外推 ũₖ = uₖ + α(uₖ − bₖ)。">(a) Specialist teachers are filtered by target gain and non-target retention (Rules 1 &amp; 2). (b) The routed teacher supervises student-visited states z<sub>k</sub>. (c) PrefixOPD combines asymmetric timing (late low-noise T2I vs. step k=1 I2I), exact prefix truncation (skipping 8 suffix steps), and initialization-referenced target extrapolation ũ<sub>k</sub> = u<sub>k</sub> + α(u<sub>k</sub> − b<sub>k</sub>).</span></figcaption>
+            </figure>
+
+            <div class="chart-card">
+              <div class="chart-top">
+                <div>
+                  <p class="chart-title" data-zh="交互模拟器：PrefixOPD 非对称前缀截断与位移噪声调度">Interactive simulator: PrefixOPD asymmetric prefix rollout &amp; schedule shift</p>
+                  <div class="chart-subtitle" data-zh="切换接口、策略并拖动位移参数 s，直观观察求解步长 |Δσₖ| 扩张、查询定位与前向节省">Switch interface, rollout mode, and schedule shift s to inspect solver step expansion |Δσₖ| and skipped forwards</div>
+                </div>
+                <span class="figure-id">INTERACTIVE</span>
+              </div>
+              <div class="controls">
+                <div class="segmented" id="routing-controls" aria-label="Condition interface">
+                  <button type="button" data-route="T2I" aria-pressed="false">T2I</button>
+                  <button type="button" data-route="I2I" aria-pressed="true">I2I</button>
+                  <button type="button" data-route="MI2I" aria-pressed="false">MI2I</button>
+                </div>
+                <div class="segmented" id="rollout-mode-controls" aria-label="Rollout mode">
+                  <button type="button" data-mode="prefix" aria-pressed="true" data-zh="PrefixOPD（非对称前缀）">PrefixOPD (asymmetric prefix)</button>
+                  <button type="button" data-mode="symmetric" aria-pressed="false" data-zh="对称完整 Rollout">Symmetric full rollout</button>
+                </div>
+              </div>
+              <div class="routing-diagram" id="routing-diagram"></div>
+              <div class="shift-bar">
+                <label class="shift-slider-wrap" for="shift-slider">
+                  <span data-zh="噪声调度偏移">Schedule shift</span>
+                  <input id="shift-slider" type="range" min="1.0" max="3.0" step="0.1" value="3.0" aria-label="Flow-matching schedule shift s">
+                  <strong id="shift-value">s = 3.0</strong>
+                </label>
+                <div class="shift-pills">
+                  <span class="shift-pill blue" id="shift-ratio-pill"></span>
+                  <span class="shift-pill" id="shift-fwd-pill"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 01 / WHAT TRANSFERS -->
+          <section class="article-section" id="transfer">
+            <div class="section-kicker" data-zh="01 / 迁移了什么？">01 / WHAT DOES OPD TRANSFER?</div>
+            <h2 data-zh="能力迁移具有选择性，且预算会翻转方法排名">Selective transfer &amp; budget flips the winner</h2>
+            <p class="section-lead" data-zh="OPD 并非均匀复制教师，而是按初始化余量与调度曲率选择性地迁移能力。更关键的是，<strong>控制等训练时间</strong>还是<strong>控制等数据暴露量</strong>会直接反转领先方法：稀疏查询的 DanceOPD 在 4 个等时间设置中赢得 3 个，而密集查询的 DiffusionOPD 在 4 个等数据设置中赢得 3 个，在 52 组等预算路线对比中有 <strong>17 组（32.7%）</strong>发生赢家翻转。单轨迹查询数将等数据速度匹配增益推高至 <strong>+10.9%</strong>，解释了 DiffusionOPD 等数据优势的 <strong>83.0%</strong>。">On-policy distillation transfers specialist strengths selectively rather than copying teachers uniformly. Matching <strong>equal training time</strong> versus <strong>equal condition exposure</strong> reverses method rankings: sparse DanceOPD leads in <strong>3 of 4 equal-time</strong> settings, while dense DiffusionOPD leads in <strong>3 of 4 equal-data</strong> settings, flipping winners in <strong>17 of 52 (32.7%)</strong> route comparisons. Crossing 1 vs. 4 queries per trajectory with velocity vs. transition targets lifts dense velocity equal-data gain to <strong>+10.9%</strong> and shows that query count drives <strong>83.0%</strong> of DiffusionOPD’s equal-data lead.</p>
+
+            <figure class="paper-figure" id="paper-figure-8">
+              <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_08.png" data-zoom-title="Figure 8 · Budget winner transitions and query-density ablation">
+                <img src="assets/rethinkopd/figures/fig_08.png" alt="Figure 8: Route-winner transitions from equal time to equal data and query density vs target isolation" decoding="async">
+              </button>
+              <figcaption><strong data-zh="Figure 8 · 预算赢家翻转与查询密度消融。">Figure 8 · Budget winner transitions and query-density ablation.</strong> <span data-zh="(a) 等时间到等数据的路线赢家迁移；(b) 在 SD3.5-M TI 上交叉消融单轨迹查询数（1 vs. 4）与目标类型（速度 v vs. 转移均值 μ），单轨迹查询数解释了 83.0% 的等数据优势。">(a) Winner shifts from equal time to equal data across T2I, I2I, and MI2I. (b) Isolating query count (|I|=1 vs. 4) from target parameterization (velocity v vs. transition mean μ) on SD3.5-M TI explains 83.0% of DiffusionOPD’s equal-data lead.</span></figcaption>
+            </figure>
+
+            <div class="chart-card">
+              <div class="chart-top">
+                <div>
+                  <p class="chart-title" data-zh="交互探索：单轨迹查询密度（|I|=1 vs. 4）与目标参数化（v vs. μ）">Interactive isolation: query density (|I|=1 vs. 4) vs. target type (v vs. μ)</p>
+                  <div class="chart-subtitle" data-zh="SD3.5-M TI 相对初始化均值增益（%）：查询密度主导预算翻转并解释 83.0% 的等数据优势">Mean gain vs. init (%) on SD3.5-M TI — query count explains 83.0% of DiffusionOPD’s equal-data lead</div>
+                </div>
+                <span class="figure-id">FIG. 8(B)</span>
+              </div>
+              <div class="controls">
+                <div class="segmented" id="density-controls" aria-label="Budget filter">
+                  <button type="button" data-filter="both" aria-pressed="true" data-zh="双预算对比">Both budgets</button>
+                  <button type="button" data-filter="et" aria-pressed="false" data-zh="仅等时间">Equal time</button>
+                  <button type="button" data-filter="ed" aria-pressed="false" data-zh="仅等数据">Equal data</button>
+                </div>
+                <div class="legend" style="margin:0">
+                  <span class="legend-item"><i class="swatch" style="background:#9db4c8"></i><span data-zh="等时间">Equal time</span></span>
+                  <span class="legend-item"><i class="swatch" style="background:#125c4b"></i><span data-zh="等数据">Equal data</span></span>
+                </div>
+              </div>
+              <div class="chart" id="density-chart"></div>
+            </div>
+
+            <div class="result-block" data-render="budget">
+              <h3 data-zh="Table 1 · 预算控制下的跨路线能力迁移" class="result-heading">Table 1 · Budget-controlled capability transfer across 13 routes</h3>
+              <div class="chart-card">
+                <div class="chart-top">
+                  <div>
+                    <p class="chart-title" data-zh="交互探索：预算、骨干与混合设置">Interactive explorer: budget, backbone &amp; mixture</p>
+                    <div class="chart-subtitle" data-zh="悬停或点击单元格查看原生分数、初始化 S₀ 与相对增益">Hover or focus any cell for native score, initialization S₀, and relative change</div>
+                  </div>
+                  <span class="figure-id">TABLE 1</span>
+                </div>
+                <div class="controls">
+                  <div class="segmented" id="budget-controls">
+                    <button type="button" data-budget="ET" aria-pressed="true" data-zh="等时间">Equal time</button>
+                    <button type="button" data-budget="ED" aria-pressed="false" data-zh="等数据">Equal data</button>
+                  </div>
+                  <label class="control-label"><span data-zh="骨干">Backbone</span>
+                    <select id="backbone-select" aria-label="Backbone">
+                      <option value="SD3.5-M">SD3.5-M</option>
+                      <option value="Z-Image" selected>Z-Image</option>
+                    </select>
+                  </label>
+                  <label class="control-label"><span data-zh="混合">Mixture</span>
+                    <select id="mixture-select" aria-label="Training mixture">
+                      <option value="TI">TI (2-task)</option>
+                      <option value="TIM">TIM (3-task)</option>
+                    </select>
+                  </label>
+                  <div class="segmented" id="budget-view-controls">
+                    <button type="button" data-view="winners" aria-pressed="true" data-zh="路线排名">Route winners</button>
+                    <button type="button" data-view="gains" aria-pressed="false" data-zh="相对 S₀ 增益">Gain vs. init</button>
+                  </div>
+                </div>
+                <div id="winner-summary" class="winner-summary" aria-live="polite"></div>
+                <div class="heatmap-scroll"><div class="chart" id="budget-chart"></div></div>
+                <div class="legend" id="budget-legend"></div>
+                <div class="result-block table-result">
+                  <h3 data-zh="13 条路线原生分数明细" class="result-heading">Native route scores</h3>
+                  <div class="table-scroll" id="budget-table"></div>
+                </div>
+                <p class="figure-caption" data-zh="DanceOPD 作为等时间与等数据预算的共同参考点。各路线采用各自的原生评测尺度，不跨路线直接平均原始分数。">DanceOPD anchors both equal-time and equal-data budgets as the shared reference run. Routes use their native benchmark scales and are not raw-averaged across interfaces.</p>
+              </div>
+              <div class="callout">
+                <p data-zh="<strong>Held-out 表现超越教师相似性：</strong>在每图最弱准则指标下，学生在 <strong>72.2%（26/36）</strong> 的 held-out 单元上超过路由教师；内部表征对齐（ΔCKA）在 TIM 上 <strong>30.6%</strong> 为正，集中在<strong>更深的解码块（尤其在早期高噪声第 1 步最为显著）</strong>，而静态 DINOv2 patch 相似度受未编辑背景主导，无法复现 held-out 任务排名。"><strong>Held-out gains go beyond teacher resemblance:</strong> Under per-image minimum rubric scores, distilled students exceed their routed teachers in <strong>72.2% (26/36)</strong> of held-out comparisons. On TIM, <strong>30.6%</strong> of CKA changes are positive and concentrate in <strong>deeper decoding blocks (most prominently at early high-noise step 1)</strong>, whereas static DINOv2 patch correspondence is dominated by unedited background tokens and fails to track held-out task rankings.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02 / WHAT GOVERNS TRANSFER -->
+          <section class="article-section" id="mechanism">
+            <div class="section-kicker" data-zh="02 / 什么决定迁移？">02 / WHAT DETERMINES TRANSFER?</div>
+            <h2 data-zh="早期编辑方向锁定、晚期步长放大与单任务 RL 遗忘">Edit-direction lock, solver step amplification &amp; RL forgetting</h2>
+            <p class="section-lead" data-zh="为什么编辑与生成需要截然不同的监督时刻，以及为什么更强分数的教师反而教出更弱的学生？三组机制实验揭示了扩散 OPD 迁移的底层规律：">Three controlled diagnostic studies explain why generation and editing require asymmetric query timing, and why higher-scoring teachers can weaken students:</p>
+
+            <h3 data-zh="1. 冻结轨迹干预：早期高噪声步确立编辑方向">1. Trajectory interventions: early steps lock target edit direction</h3>
+            <p data-zh="在冻结轨迹上，单步教师方向纠正显著优于等范数随机扰动（T2I 达随机对照 <strong>2.04×</strong>，I2I +41.0%，MI2I +57.3%）。更重要的是，在图像编辑中 20% 进度处的三步早期干预增益是 80% 晚期干预的 <strong>2.28×</strong>（在扩展 32 条件 I2I 审计中最高达 <strong>3.45×</strong>），将早期干预从 1 步扩展至 3 步可令早期 I2I 增益再提升 <strong>+91.3%</strong>；DINOv2 编辑区域方向对齐在<strong>第 1 步（k=1）</strong>即达到最终目标方向的 <strong>80.2%</strong>（第 3 步达 91.5%），是 T2I 的 2.30 倍。">Directed single teacher steps outperform equal-norm random controls across every task family (<strong>2.04×</strong> on T2I, +41.0% on I2I, +57.3% on MI2I). In image editing, three-step interventions at 20% progress yield <strong>2.28×</strong> the gain of 80% interventions in Fig. 3(a) (up to <strong>3.45×</strong> on the expanded 32-condition I2I audit), and widening early intervention from 1 to 3 steps raises early I2I gain by <strong>+91.3%</strong>; ground-truth mask DINOv2 direction alignment already reaches <strong>80.2%</strong> of its final value at <strong>step k=1</strong> (91.5% by step 3), 2.30× higher than T2I.</p>
+
+            <figure class="paper-figure" id="paper-figure-3">
+              <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_03.png" data-zoom-title="Figure 3 · Trajectory interventions and edit direction">
+                <img src="assets/rethinkopd/figures/fig_03.png" alt="Figure 3: Trajectory interventions, latent distance reduction, early vs oracle timing, and k=1 edit direction lock" decoding="async">
+              </button>
+              <figcaption><strong data-zh="Figure 3 · 轨迹干预与编辑方向形成。">Figure 3 · Trajectory interventions and edit direction.</strong> <span data-zh="教师纠正显著优于等范数随机对照；固定早期位置匹配最优 oracle 时机（68.8%），且第 1 步即锁定 80.2% 的最终编辑方向。">Teacher steps outperform equal-norm random controls on (a) task gain and (b) latent distance, while (c) fixed early placement matches the oracle (68.8%) and (d) locks target edit direction at step k=1 across local, global, and geometric edits.</span></figcaption>
+            </figure>
+
+            <h3 data-zh="2. 时间监督与求解步长放大：为什么 T2I 偏好晚期低噪声？">2. Temporal supervision &amp; solver step amplification</h3>
+            <p data-zh="尽管早期高噪声处的初始速度误差高出 <strong>3.62×</strong>（44 个专家中位差异高出 3.07×），在位移噪声调度（shifted schedule, s=3.0）下，晚期低噪声求解步长 |Δσₖ| 宽达早期的 <strong>5.75×</strong>，使单步 DPM-2 状态更新放大 <strong>1.48×</strong>（在 Midpoint/Euler/Heun-2/DPM-2 上达 1.43×–1.75×）。因此对称训练中低噪声监督在 <strong>10/13 路线</strong>排名第一，领先其他时刻安排与求解器对照最高达 <strong>+5.9%</strong>（T2I 均值）与 <strong>+6.3%</strong>（全 8 路线编辑均值）；一旦通过步长阻尼或均匀 Δσ 消除晚期步长扩张，低噪声监督的 10 次第一名全部消失！">Although initial velocity MSE is <strong>3.62×</strong> higher at high noise (median 3.07× across all 44 specialists), shifted schedules (s=3.0) create <strong>5.75× wider late solver steps |Δσ<sub>k</sub>|</strong>, producing <strong>1.48× larger DPM-2 state updates</strong> (1.43× to 1.75× across Midpoint, Euler, Heun-2, and DPM-2). Low-noise supervision therefore ranks 1st on <strong>10 of 13 routes</strong>, leading alternative schedules and solver controls by up to <strong>+5.9%</strong> on T2I Mean and <strong>+6.3%</strong> on eight-route Editing Mean — and removing late step expansion via step damping or uniform Δσ eliminates all 10 wins.</p>
+
+            <figure class="paper-figure" id="paper-figure-4">
+              <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_04.png" data-zoom-title="Figure 4 · Temporal supervision across benchmark routes">
+                <img src="assets/rethinkopd/figures/fig_04.png" alt="Figure 4: Fixed-schedule rank across 13 routes (Low noise wins 10/13) and low-noise lead over controls on T2I Mean and Editing Mean" decoding="async">
+              </button>
+              <figcaption><strong data-zh="Figure 4 · 跨 13 条路线的时间监督表现。">Figure 4 · Temporal supervision across benchmark routes.</strong> <span data-zh="(a) 低噪声监督在 10/13 条路线上排名第 1，而消除步长放大的步长阻尼与均匀 Δσ 对照均 0 胜；(b) 低噪声监督在 T2I 均值（最高 +5.9%）与全 8 路线编辑均值（最高 +6.3%）上全面领先所有对照安排。">(a) Low-noise supervision ranks 1st on 10 of 13 routes while solver-damped and uniform-Δσ controls win none. (b) Low-noise supervision consistently outperforms alternative schedules and solver controls on both T2I Mean (up to +5.9%) and eight-route Editing Mean (up to +6.3%).</span></figcaption>
+            </figure>
+
+            <figure class="paper-figure" id="paper-figure-5">
+              <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_05.png" data-zoom-title="Figure 5 · Solver step amplification and schedule generality">
+                <img src="assets/rethinkopd/figures/fig_05.png" alt="Figure 5: Step-0 velocity MSE, 5.75x solver step amplification, state RMS delta-z, 44-teacher velocity ratio, AdamW audit, and solver/schedule generality" decoding="async">
+              </button>
+              <figcaption><strong data-zh="Figure 5 · 求解步长放大与调度普适性。">Figure 5 · Solver step amplification and schedule generality.</strong> <span data-zh="尽管早期速度误差更高（a, d），5.75× 更宽的晚期步长（b）带来 1.48× 更大的状态更新（c）以及跨 4 种 ODE 求解器更快的 AdamW 收敛（e, f）；去除调度偏移（s=1.0）后偏好反转向高噪声。">Despite 3.62× higher early velocity error (a, d), 5.75× wider late steps (b) yield 1.48× larger state updates (c) and faster AdamW convergence across solvers (e, f); removing schedule shift (s=1.0) reverses preference toward high noise.</span></figcaption>
+            </figure>
+
+            <div class="result-block" data-render="mechanism">
+              <div class="two-column">
+                <div class="chart-card">
+                  <div class="chart-top"><div><p class="chart-title" data-zh="教师单步纠正 vs. 等范数随机对照">Teacher step vs. random control</p><div class="chart-subtitle" data-zh="相对未干预学生的原生任务分数提升">Mean task-score gain over unmodified student</div></div><span class="figure-id">FIG. 3(A)</span></div>
+                  <div class="chart" id="direction-chart"></div>
+                  <div class="legend"><span class="legend-item"><i class="swatch" style="background:#c5cfd8"></i><span data-zh="等范数随机">Equal-norm random</span></span><span class="legend-item"><i class="swatch" style="background:#125c4b"></i><span data-zh="教师单步纠正">One teacher step</span></span></div>
+                </div>
+                <div class="chart-card">
+                  <div class="chart-top"><div><p class="chart-title" data-zh="Table 5 &amp; Fig. 4 · 时间监督与求解器对照">Table 5 &amp; Fig. 4 · Temporal schedules</p><div class="chart-subtitle" data-zh="切换按路线分数或低噪声相对对照均值增益（%）">Switch per-route native scores or low-noise lead %</div></div><span class="figure-id">TABLE 5</span></div>
+                  <div class="controls" style="margin-bottom:10px">
+                    <div class="segmented" id="temporal-view-controls">
+                      <button type="button" data-tview="route" aria-pressed="true" data-zh="按路线">Per route</button>
+                      <button type="button" data-tview="lead" aria-pressed="false" data-zh="低噪声增益 %">Low-noise lead %</button>
+                    </div>
+                    <label class="control-label" id="temporal-route-wrap"><select id="temporal-route" aria-label="Temporal supervision route"></select></label>
+                  </div>
+                  <div class="chart" id="temporal-chart"></div>
+                  <div class="legend" id="temporal-legend"></div>
+                </div>
+              </div>
+            </div>
+
+            <h3 data-zh="3. 教师可迁移性：无正则单路线 RL 遗忘与两条选师法则">3. Teacher transferability: narrow single-route RL forgets</h3>
+            <p data-zh="当 SFT 教师已经超越学生初始化 S₀ 时，无跨路线正则的窄域单路线 RL 虽可将教师自身指标再提升高达 <strong>28.2%</strong>（12 对编辑专家中有 10 对目标上升），却在 <strong>12/12（100%）</strong> 对上损害了 held-out I2I（均值 −1.63），导致蒸馏出的学生 held-out 编辑暴跌高达 <strong>42.5%</strong>。唯有当 SFT 低于初始化 S₀（如 SD3.5-M MI2I 组合）时，RL 教师才反超 SFT 成为更优教师（学生组合 +13.6%，held-out MI2I +47.5%）。">Once an SFT teacher already exceeds student initialization S<sub>0</sub>, narrow single-route RL without cross-route regularization boosts teacher target scores by up to <strong>28.2%</strong> (improving 10/12 editing pairs) yet degrades held-out I2I in <strong>12/12 (100%)</strong> pairs (mean −1.63), reducing student held-out editing by up to <strong>42.5%</strong>. When SFT falls below S<sub>0</sub> (e.g., SD3.5-M MI2I composition), RL restores headroom and its student outperforms the SFT student by +13.6% on composition and +47.5% on held-out MI2I.</p>
+
+            <figure class="paper-figure" id="paper-figure-6">
+              <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_06.png" data-zoom-title="Figure 6 · Teacher-source transfer and cross-route retention">
+                <img src="assets/rethinkopd/figures/fig_06.png" alt="Figure 6: Teacher vs student RL-over-SFT shift across 4 pairs and narrow single-route RL held-out retention across 12 pairs" decoding="async">
+              </button>
+              <figcaption><strong data-zh="Figure 6 · 教师来源迁移与跨路线保留率。">Figure 6 · Teacher-source transfer and cross-route retention.</strong> <span data-zh="(a) 4 组 SFT 与 RL 教师对比中的教师/学生排序分歧；(b) 全部 12 对编辑专家中无正则单路线 RL 虽提升 10/12 目标路线，却在 12/12 上均损害 held-out I2I（右侧柱状图展示 RL 低于 SFT 的 held-out 样本比例）。">(a) Teacher and student rankings diverge across four SFT-versus-RL pairs. (b) Narrow single-route RL teachers improve 10 of 12 target routes yet degrade held-out I2I in all 12 pairs (right bars show held-out shares with RL below SFT).</span></figcaption>
+            </figure>
+
+            <div class="chart-card" id="rl-forgetting-card">
+              <div class="chart-top">
+                <div>
+                  <p class="chart-title" data-zh="交互探索：教师-学生排序反转与 12 对单路线 RL 遗忘谱">Interactive explorer: teacher–student reversal &amp; 12-pair RL forgetting</p>
+                  <div class="chart-subtitle" data-zh="悬停查看每对专家的自身路线变化、held-out I2I 退化及 RL 低于 SFT 的样本比例（Table 4 &amp; Fig. 6）">Hover any pair to inspect own-route gain vs. held-out I2I drop and RL &lt; SFT sample share (Table 4 &amp; Fig. 6)</div>
+                </div>
+                <span class="figure-id">FIG. 6 / TAB. 4</span>
+              </div>
+              <div class="two-column">
+                <div>
+                  <div class="viz-subhead"><span data-zh="(a) 教师 vs. 学生 RL 相对 SFT 变化（%）">(a) Teacher vs. student shift (%)</span><small>4 paired swaps</small></div>
+                  <div class="chart" id="rl-pairs4-chart"></div>
+                  <div class="legend">
+                    <span class="legend-item"><i class="swatch" style="background:#c2d7fb;border:1px solid #1a73e8"></i><span data-zh="教师变化">Teacher</span></span>
+                    <span class="legend-item"><i class="swatch" style="background:#c25446"></i><span data-zh="学生下降">Student drop</span></span>
+                    <span class="legend-item"><i class="swatch" style="background:#125c4b"></i><span data-zh="学生上升">Student gain</span></span>
+                  </div>
+                </div>
+                <div>
+                  <div class="viz-subhead">
+                    <span data-zh="(b) 12 对编辑专家跨路线保留">(b) 12-pair held-out retention</span>
+                    <div class="segmented" id="rl-backbone-controls" style="padding:2px">
+                      <button type="button" data-rlbb="all" aria-pressed="true" style="padding:3px 7px;font-size:10.5px" data-zh="全部 12">All 12</button>
+                      <button type="button" data-rlbb="SD3.5-M" aria-pressed="false" style="padding:3px 7px;font-size:10.5px">SD3.5-M</button>
+                      <button type="button" data-rlbb="Z-Image" aria-pressed="false" style="padding:3px 7px;font-size:10.5px">Z-Image</button>
+                    </div>
+                  </div>
+                  <div class="chart" id="rl-pairs12-chart"></div>
+                  <div class="legend">
+                    <span class="legend-item"><i class="swatch" style="background:#1a73e8;transform:rotate(45deg)"></i><span data-zh="自身路线 ↑ (10/12)">Own route ↑ (10/12)</span></span>
+                    <span class="legend-item"><i class="swatch" style="background:#c25446;border-radius:50%"></i><span data-zh="Held-out I2I ↓ (12/12)">Held-out I2I ↓ (12/12)</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rules-box">
+              <h3 data-zh="多教师蒸馏前的两条验证选师法则">Two validation rules before multi-teacher distillation</h3>
+              <ol>
+                <li data-zh="<strong>规则 1（目标增益）：</strong>候选教师必须在目标验证集上优于学生初始化 S₀；当 SFT 不足时采用 RL 或联合训练补足余量。"><strong>Rule 1 (Target improvement):</strong> A candidate teacher should exceed student initialization S<sub>0</sub> on its target validation split, motivating RL or joint training when SFT falls short.</li>
+                <li data-zh="<strong>规则 2（跨路线保留）：</strong>在满足规则 1 的候选中，保留其他路线能力的教师（如通用/SFT/广域奖励编辑教师）比窄域单路线 RL 专家迁移更稳健。"><strong>Rule 2 (Cross-route preservation):</strong> Among candidates meeting Rule 1, checkpoints that preserve non-target routes transfer far more reliably than narrow single-route specialists.</li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- 03 / PREFIXOPD -->
+          <section class="article-section" id="prefixopd">
+            <div class="section-kicker" data-zh="03 / 提出方法：PREFIXOPD">03 / PROPOSED METHOD: PREFIXOPD</div>
+            <h2 data-zh="PrefixOPD：非对称前缀 On-Policy 蒸馏">PrefixOPD: Asymmetric Prefix On-Policy Distillation</h2>
+            <p class="section-lead" data-zh="现有方法对生成与编辑任务采用对称查询与完整 rollout，既错配了轨迹动力学，又执行了大量无效的编辑后缀步。基于上述机制发现，我们提出 <strong>PrefixOPD</strong>，由三个协同组件构成：">Grounded directly in our trajectory-dynamics findings, <strong>PrefixOPD</strong> replaces symmetric full-rollout distillation with three synergistic components:</p>
+
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <small data-zh="组件 01 / 非对称查询">01 / ASYMMETRIC TIMING</small>
+                <h3 data-zh="任务自适应查询时刻">Task-asymmetric query placement</h3>
+                <p data-zh="T2I 保持在 5.75× 步长放大的晚期低噪声步（Beta(5,2)）；I2I/编辑置于纯噪声后的第 1 步（k=1），恰好对齐 80.2% 编辑方向形成点。">Keeps T2I queries at late low-noise steps where solver steps expand 5.75×, while placing editing queries at step k=1 where 80.2% of target edit direction forms.</p>
+              </div>
+              <div class="pillar-card">
+                <small data-zh="组件 02 / 精确前缀截断">02 / EXACT PREFIX ROLLOUT</small>
+                <h3 data-zh="零近似跳过 81.8% 编辑前向">Exact prefix rollout truncation</h3>
+                <p data-zh="由于速度匹配对采样状态做 stop-grad，梯度仅依赖至最后查询步 kₘₐₓ；在 kₘₐₓ 后立即截断 rollout，将每条 10 步编辑轨迹从 11 次前向（10 rollout + 1 grad）压减至 2 次（跳过 9/11，−81.8%），梯度完全精确。">Terminating rollout collection immediately after k<sub>max</sub> optimizes the exact objective with zero gradient approximation while cutting each 10-step I2I trajectory from 11 forwards (10 rollout + 1 grad) to 2 (skipping 9 of 11 forwards, −81.8%).</p>
+              </div>
+              <div class="pillar-card">
+                <small data-zh="组件 03 / 目标外推">03 / REFERENCE EXTRAPOLATION</small>
+                <h3 data-zh="以初始化 S₀ 为参考的 25% 外推">Init-referenced extrapolation</h3>
+                <p data-zh="直接以学生初始化 S₀ 作为冻结参考 bₖ，T2I 保持 α=0 不变，早期编辑查询施加 α=0.25（λ=1.25）外推放大方向性教师更新。">Uses student initialization S<sub>0</sub> directly as frozen reference b<sub>k</sub>, keeping T2I unchanged (α=0) and applying 25% extrapolation (α=0.25) on early editing queries.</p>
+              </div>
+            </div>
+
+            <figure class="paper-figure" id="paper-figure-7">
+              <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_07.png" data-zoom-title="Figure 7 · Target extrapolation, timing ablation, cost frontier, and 8-route editing mean">
+                <img src="assets/rethinkopd/figures/fig_07.png" alt="Figure 7: Target strength lambda curves, timing and alpha ablation, editing cost frontier, and 8-route editing mean" decoding="async">
+              </button>
+              <figcaption><strong data-zh="Figure 7 · 目标外推、时机消融与质量-算力前沿。">Figure 7 · Target extrapolation and PrefixOPD results.</strong> <span data-zh="(a) 外推提升确定性主机（DanceOPD +12.4%，DiffusionOPD +4.8%），而 Flow-OPD 保持在 1.1% 以内；(b) k=1 早期查询贡献 83.9% 的编辑增益；(c) PrefixOPD 在半预算（4.3h，约完整 DanceOPD 四分之一时间）即超越完整 DanceOPD 9.4%；(d) 全 8 条编辑路线均值提升 +9.3% 且活跃算力降低 44.5%。">(a) Extrapolation improves deterministic hosts (DanceOPD +12.4%, DiffusionOPD +4.8%) while Flow-OPD stays flat within 1.1%. (b) Early k=1 placement drives 83.9% of PrefixOPD’s editing gain. (c) At half budget (4.3h, roughly a quarter of full DanceOPD time), PrefixOPD already exceeds full DanceOPD by 9.4%. (d) 8-route Editing Mean rises +9.3% at −44.5% GPU-hours.</span></figcaption>
+            </figure>
+
+            <!-- Interactive Table 3: Pareto Frontier + Zero-Clip Metric Bars -->
+            <div class="result-block" data-render="prefix">
+              <h3 data-zh="Table 3 · 三路线编辑诊断套件与跨骨干生成基准" class="result-heading">Table 3 · Three-route editing diagnostic suite and generation benchmarks</h3>
+              <div class="chart-card">
+                <div class="chart-top">
+                  <div>
+                    <p class="chart-title" data-zh="交互式帕累托前沿与多指标横向对比">Interactive Pareto cost–quality frontier &amp; metric comparison</p>
+                    <div class="chart-subtitle" data-zh="在 SD3.5-M TI、SD3.5-M TIM 与 Z-Image TI 间切换（8× NVIDIA H100-80GB 同步活跃时间）">Switch across SD3.5-M TI, SD3.5-M TIM, and Z-Image TI (synchronized active GPU-hours on 8× H100-80GB)</div>
+                  </div>
+                  <span class="figure-id">TABLE 3</span>
+                </div>
+                <div class="controls">
+                  <div class="segmented" id="prefix-setting-controls" aria-label="PrefixOPD benchmark setting">
+                    <button type="button" data-setting="0" aria-pressed="true">SD3.5-M TI</button>
+                    <button type="button" data-setting="1" aria-pressed="false">SD3.5-M TIM</button>
+                    <button type="button" data-setting="2" aria-pressed="false">Z-Image TI</button>
+                  </div>
+                  <div class="segmented" id="prefix-metric-controls" aria-label="Metric to plot on right bar chart">
+                    <button type="button" data-pmetric="editMean" aria-pressed="true" data-zh="编辑均值">Edit (3-rt)</button>
+                    <button type="button" data-pmetric="structure" aria-pressed="false" data-zh="结构">Structure</button>
+                    <button type="button" data-pmetric="editMin" aria-pressed="false" data-zh="最弱准则">Edit Min</button>
+                    <button type="button" data-pmetric="t2iMean" aria-pressed="false" data-zh="T2I">T2I</button>
+                    <button type="button" data-pmetric="gpuHours" aria-pressed="false" data-zh="算力 ↓">GPU-h ↓</button>
+                  </div>
+                </div>
+                <div class="two-column">
+                  <div>
+                    <div class="viz-subhead"><span data-zh="质量-算力帕累托前沿">Cost–quality Pareto frontier</span><small>GPU-h ↓ vs. Edit (3-rt) ↑</small></div>
+                    <div class="chart" id="prefix-pareto-chart"></div>
+                  </div>
+                  <div>
+                    <div class="viz-subhead"><span data-zh="按指标精细对比">Metric breakdown</span><small data-zh="点击上方切换指标">Select metric above</small></div>
+                    <div class="chart" id="prefix-edit-chart"></div>
+                  </div>
+                </div>
+                <div class="result-block table-result">
+                  <div class="table-scroll" id="prefix-primary-table"></div>
+                </div>
+                <p class="figure-caption" data-zh="SD3.5-M TI 上 PrefixOPD（8.6h）相对 DanceOPD（15.5h）减少 44.5% 活跃时间，同时三路线编辑诊断均值 +15.5%、结构 +23.6%、最弱准则 +28.7%、T2I +3.7%；等算力下最高超越 DiffusionOPD +17.4%、STEP-OPD +12.3%、DreOPD +11.0%、DanceOPD(λ=2) +10.3%，甚至以近半算力超越 Table 9 中的等数据完整 rollout λ=2 外推（2.035 DanceOPD 16.4h / 2.025 DiffusionOPD）。三接口 TIM 与 Z-Image 上均复现超过 40% 算力节省与双位数编辑增益。">On SD3.5-M TI, PrefixOPD (8.6h) cuts active time by 44.5% vs. DanceOPD (15.5h) while raising Edit (3-rt) +15.5%, Structure +23.6%, Edit Min +28.7%, and T2I +3.7%, beating equal-compute baselines by up to +17.4% — and even surpassing equal-data full-rollout λ=2 extrapolation in Table 9 (2.035 DanceOPD at 16.4h; 2.025 DiffusionOPD) at nearly half the cost (+2.8% to +3.3% Mean, +8.7% to +14.3% Edit Min). Gains generalize to 3-teacher SD3.5-M TIM (−40.8% GPU-h, +10.1% Edit) and Z-Image TI (−44.4% GPU-h, +11.8% vs. DanceOPD, +9.1% vs. equal-compute DiffusionOPD).</p>
+              </div>
+            </div>
+
+            <!-- Interactive Target Strength (Table 9) -->
+            <div class="result-block" data-render="strength">
+              <h3 data-zh="Table 9 · 目标外推强度 λ 在三种底层方法上的响应" class="result-heading">Table 9 · Target-strength λ response across distillation hosts</h3>
+              <div class="chart-card">
+                <div class="chart-top">
+                  <div>
+                    <p class="chart-title" data-zh="确定性方法受益于外推，随机裁剪 Flow-OPD 保持平坦">Extrapolation benefits deterministic hosts; clipped Flow-OPD stays flat</p>
+                    <div class="chart-subtitle" data-zh="相对各方法 λ=1 基线的变化；点击图例切换曲线">Delta relative to each host’s λ=1 baseline · click legend items to toggle</div>
+                  </div>
+                  <span class="figure-id">TABLE 9</span>
+                </div>
+                <div class="controls">
+                  <div class="segmented" id="strength-controls">
+                    <button type="button" data-statistic="mean" aria-pressed="true" data-zh="编辑均值 Δ">Edit Mean Δ</button>
+                    <button type="button" data-statistic="minimum" aria-pressed="false" data-zh="最弱准则 Δ / 10">Edit Min Δ / 10</button>
+                  </div>
+                  <div class="legend method-legend" id="strength-legend" style="margin:0"></div>
+                </div>
+                <div class="chart" id="strength-chart"></div>
+                <div class="target-transform">
+                  <div>
+                    <div class="target-formula">ũ<sub>r,k</sub> = u<sub>r,k</sub> + α<sub>r</sub>(u<sub>r,k</sub> − b<sub>r,k</sub>)</div>
+                    <div class="target-explanation" data-zh="λ = 1 + α；u 为冻结教师，b 为冻结参考（PrefixOPD 中 b = S₀）；8-bit 量化参考与 fp16 差距在 0.7% 以内。">λ = 1 + α; u is the frozen teacher and b is the frozen reference (S<sub>0</sub> in PrefixOPD). 8-bit quantized references match fp16 within 0.7%.</div>
+                  </div>
+                  <div>
+                    <label class="slider-label" for="target-lambda"><span data-zh="交互探索目标外推">Explore target transform</span><output id="target-lambda-value">λ = 1.25 (α = +0.25)</output></label>
+                    <input id="target-lambda" type="range" min="0.75" max="2" step="0.05" value="1.25">
+                    <div class="target-schematic" id="target-schematic"></div>
+                    <div class="target-explanation" id="target-lambda-note"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Component Ablations (Table 8 & Table 7) -->
+            <div class="result-block">
+              <h3 data-zh="Table 7 &amp; Table 8 · 完整组件消融、三随机种子与推理步数迁移" class="result-heading">Tables 7 &amp; 8 · Complete component ablations &amp; inference schedule transfer</h3>
+              <div class="chart-card">
+                <div class="controls">
+                  <div class="segmented" id="ablation-group-controls" aria-label="Ablation category">
+                    <button type="button" data-group="main" aria-pressed="true" data-zh="主实验与 3-seed">Main &amp; 3-seed</button>
+                    <button type="button" data-group="teachers" aria-pressed="false" data-zh="替换编辑教师">Teacher swaps</button>
+                    <button type="button" data-group="timing" aria-pressed="false" data-zh="查询时机与调度">Timing &amp; shift</button>
+                    <button type="button" data-group="transfer" aria-pressed="false" data-zh="TIM 与 Z-Image">TIM &amp; Z-Image</button>
+                  </div>
+                </div>
+                <div class="table-scroll" id="ablation-table"></div>
+                <div class="result-block table-result">
+                  <h3 data-zh="Table 7 · 跨推理步数（10/20/40 步）与 CFG（1.0/4.5）稳健迁移" class="result-heading">Table 7 · Robust transfer across inference steps &amp; guidance scales</h3>
+                  <div class="table-scroll" id="schedule-table"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cross-judge agreement audit (Figure 18 + Interactive Explorer) -->
+            <div class="result-block">
+              <h3 data-zh="跨评委一致性审计（GPT-5.5 vs. InternVL2.5-8B）" class="result-heading">Cross-judge agreement audit (GPT-5.5 vs. InternVL2.5-8B)</h3>
+              <figure class="paper-figure" id="paper-figure-18">
+                <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_18.png" data-zoom-title="Figure 18 · Cross-judge agreement audit (GPT-5.5 vs. InternVL2.5-8B)">
+                  <img src="assets/rethinkopd/figures/fig_18.png" alt="Figure 18: Cross-judge Pearson and Spearman correlations across 32 endpoints and 6-endpoint 96-condition OLS ranking audit between GPT-5.5 and InternVL2.5-8B" decoding="async">
+                </button>
+                <figcaption><strong data-zh="Figure 18 · 跨评委一致性审计。">Figure 18 · Cross-judge agreement audit.</strong> <span data-zh="(a) GPT-5.5 与独立开源评委 InternVL2.5-8B 在全部 32 个蒸馏与消融模型上的一致性：结构分 r=0.928（ρ=0.90）、编辑均值 r=0.921（ρ=0.88）、最弱准则 r=0.88（ρ=0.83），两两赢家一致率达 85.9%；(b) 在三路线编辑诊断套件 96 条件上的 6 模型交叉审计（OLS 线性拟合 ±1 SE，r=0.92，84.1% 两两一致），两套评委均将 PrefixOPD 排在第 1 位。">(a) Cross-judge Pearson r and Spearman ρ between GPT-5.5 and InternVL2.5-8B across all 32 evaluated distillation and ablation endpoints (Structure r=0.928 / ρ=0.90, Editing Mean r=0.921 / ρ=0.88, Editing Min r=0.88 / ρ=0.83; 85.9% pairwise winner agreement). (b) Six-endpoint 96-condition audit across the three diagnostic editing routes with OLS linear fit (±1 SE band, r=0.92, 84.1% pairwise agreement), with PrefixOPD ranking first under both judges.</span></figcaption>
+              </figure>
+
+              <div class="chart-card" id="cross-judge-card">
+                <div class="chart-top">
+                  <div>
+                    <p class="chart-title" data-zh="交互审计图：32 模型相关性与 6 模型 OLS 回归散点">Interactive audit: 32-endpoint correlations &amp; 6-endpoint OLS scatter</p>
+                    <div class="chart-subtitle" data-zh="悬停查看两套评委的具体得分与 OLS ±1 SE 置信带；PrefixOPD 在两套评委下均排名第 1">Hover points for exact GPT-5.5 vs. InternVL2.5-8B scores and OLS ±1 SE band; PrefixOPD ranks #1 under both</div>
+                  </div>
+                  <span class="figure-id">FIG. 18</span>
+                </div>
+                <div class="two-column">
+                  <div>
+                    <div class="viz-subhead"><span data-zh="(a) 32 模型跨评委相关性">(a) 32-endpoint correlations</span><small>85.9% pair agr.</small></div>
+                    <div class="chart" id="judge-corr-chart"></div>
+                    <div class="legend">
+                      <span class="legend-item"><i class="swatch" style="background:#1a73e8"></i>Pearson r</span>
+                      <span class="legend-item"><i class="swatch" style="background:#d18a30"></i>Spearman ρ</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="viz-subhead"><span data-zh="(b) 6 模型 96 条件交叉排名">(b) 6-endpoint OLS ranking</span><small>r = 0.92 · 84.1% agr.</small></div>
+                    <div class="chart" id="judge-scatter-chart"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="audit-strip">
+                <div class="audit-item"><b>r = 0.928</b><span data-zh="GPT-5.5 与 InternVL2.5-8B 在 32 个模型上的结构皮尔逊相关（均值 r=0.921，ρ=0.90 / 0.88）">GPT-5.5 vs. InternVL2.5-8B Structure Pearson r across 32 endpoints (Mean r=0.921)</span></div>
+                <div class="audit-item"><b>85.9%</b><span data-zh="全部 32 个蒸馏与消融模型上的跨评委两两赢家一致率">Pairwise winner agreement across all 32 evaluated endpoints</span></div>
+                <div class="audit-item"><b>#1 (r = 0.92)</b><span data-zh="6 模型 96 条件交叉审计中两套评委均将 PrefixOPD 排第 1（84.1% 两两一致）">PrefixOPD ranked 1st under both judges in the 6-endpoint 96-condition audit (84.1% agr.)</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04 / WHEN IS DISTILLATION WORTHWHILE -->
+          <section class="article-section" id="joint">
+            <div class="section-kicker" data-zh="04 / 何时值得蒸馏？">04 / WHEN IS DISTILLATION WORTHWHILE?</div>
+            <h2 data-zh="在线联合 RL 与冻结教师蒸馏的互补边界">Online joint RL vs. distillation from frozen teachers</h2>
+            <p class="section-lead" data-zh="我们在 UnifiedReward 2B 与 CLIPScore + EditScore-4B 两组跨接口套件上，对比了参数中点融合、直接联合强化学习（Direct Joint RL）、DanceOPD 与 DiffusionOPD。结论清晰互补：<strong>具备在线奖励服务时</strong>，直接联合 RL 保留了最广的跨接口能力（held-out I2I 提升 +93.3% / +71.7%）；<strong>仅有冻结专家检查点时</strong>，等数据 DiffusionOPD 提供了最强的模块化恢复（在 UnifiedReward 下通用 I2I 反超联合 RL +2.6%），且不像参数融合那样在异构奖励教师下崩溃。">Across UnifiedReward 2B and CLIPScore + EditScore-4B suites, online joint RL and frozen-teacher distillation serve complementary regimes: <strong>with online rewards</strong>, direct joint RL preserves the broadest task profile (+93.3% and +71.7% on held-out I2I); <strong>from frozen teachers alone</strong>, equal-data DiffusionOPD leads modular recovery (+2.6% over joint RL on general I2I under UnifiedReward) and handles heterogeneous teacher pairs where parameter merging degrades.</p>
+            <div class="callout">
+              <p data-zh="<strong>单接口多奖励 T2I 蒸馏（Section 5.1）：</strong>结合 PickScore、CLIPScore 与 HPSv2.1 三位 T2I 奖励专家时，单独 HPSv2.1 微调会导致通用 T2I 质量下降 <strong>30.6%</strong>；而联合三教师的 Joint DiffusionOPD 将该退化限制在 <strong>9.6%</strong>，并在通用 T2I 质量上超越直接联合 RL <strong>+8.2%</strong>。"><strong>Within-interface multi-reward T2I transfer (Section 5.1):</strong> Combining PickScore, CLIPScore, and HPSv2.1 specialists, standalone HPSv2.1 tuning reduces general T2I quality by <strong>30.6%</strong>, whereas joint DiffusionOPD across all 3 teachers limits this drop to <strong>9.6%</strong> and exceeds direct joint RL by <strong>+8.2%</strong> on general T2I quality.</p>
+            </div>
+
+            <div class="result-block" data-render="joint">
+              <h3 data-zh="Table 2 · 跨接口奖励迁移与能力保留" class="result-heading">Table 2 · Cross-interface reward transfer &amp; preservation</h3>
+              <div class="chart-card">
+                <div class="chart-top">
+                  <div>
+                    <p class="chart-title" data-zh="原生奖励与独立基准任务表现">Native rewards vs. independent task behavior</p>
+                    <div class="chart-subtitle" data-zh="相对共同初始化 S₀ 的百分比变化">Relative change from common initialization S₀ (%)</div>
+                  </div>
+                  <span class="figure-id">TABLE 2</span>
+                </div>
+                <div class="controls">
+                  <div class="segmented" id="joint-controls">
+                    <button type="button" data-suite="0" aria-pressed="true">UnifiedReward 2B</button>
+                    <button type="button" data-suite="1" aria-pressed="false">CLIPScore + EditScore-4B</button>
+                  </div>
+                  <label class="control-label"><span data-zh="指标">Metric</span>
+                    <select id="joint-metric" aria-label="Cross-interface metric">
+                      <option value="0">T2I reward</option>
+                      <option value="1">I2I reward</option>
+                      <option value="2">General T2I</option>
+                      <option value="3">General I2I</option>
+                      <option value="4" selected>Held-out I2I</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="chart" id="joint-chart"></div>
+                <div class="result-block table-result">
+                  <h3 data-zh="当前奖励套件原生分数明细" class="result-heading">Native reward-suite scores</h3>
+                  <div class="table-scroll" id="joint-table"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05 / QUALITATIVE EXAMPLES -->
+          <section class="article-section" id="examples">
+            <div class="section-kicker" data-zh="05 / 定性案例对比">05 / QUALITATIVE EXAMPLES</div>
+            <h2 data-zh="匹配条件下的原始输出浏览器">Matched qualitative examples</h2>
+            <p class="section-lead" data-zh="拖动滑块对比相同输入、相同指令与固定 seed 2026 下的模型原始输出。默认展示论文 Figure 17 的 <strong>PrefixOPD vs. 基线</strong> 对比，也可切换至 SD3.5-M TIM 多教师整合（Figure 9）与跨接口奖励套件（Figure 16）案例。">Inspect matched outputs under identical conditions and fixed seed 2026. Drag the divider to compare <strong>PrefixOPD vs. baselines</strong> (Figure 17), SD3.5-M TIM multi-teacher distillation (Figure 9), and cross-interface reward suites (Figure 16).</p>
+
+            <div class="chart-card">
+              <div class="chart-top">
+                <div>
+                  <p class="chart-title" data-zh="交互式 A/B 输出对比器">Interactive A/B output comparator</p>
+                  <div class="chart-subtitle" data-zh="原始论文图像 · 相同条件 · 固定 seed 2026">Original paper outputs · matched conditions · seed 2026</div>
+                </div>
+                <span class="figure-id">QUALITATIVE</span>
+              </div>
+              <div class="controls">
+                <div class="segmented" id="gallery-controls">
+                  <button type="button" data-gallery="prefixGallery" aria-pressed="true" data-zh="PrefixOPD 对比">PrefixOPD vs. baselines</button>
+                  <button type="button" data-gallery="consolidationGallery" aria-pressed="false" data-zh="多教师 TIM">Multi-teacher TIM</button>
+                  <button type="button" data-gallery="gallery" aria-pressed="false" data-zh="跨接口训练">Cross-interface</button>
+                </div>
+                <select id="gallery-case" aria-label="Example case" style="flex:1;min-width:220px"></select>
+              </div>
+              <div class="gallery-prompt">
+                <img class="gallery-input" id="gallery-input" alt="Original source image" decoding="async">
+                <div><small id="gallery-suite"></small><p id="gallery-prompt"></p></div>
+              </div>
+              <div class="comparison-wrap" id="comparison-wrap">
+                <div class="comparison-head">
+                  <label><span class="side-label">A</span><select id="gallery-left" aria-label="Left comparison endpoint"></select></label>
+                  <label><span class="side-label">B</span><select id="gallery-right" aria-label="Right comparison endpoint"></select></label>
+                </div>
+                <div class="comparison-stage" id="comparison-stage">
+                  <img id="comparison-left" alt="Left endpoint output" decoding="async">
+                  <img id="comparison-right" class="comparison-right" alt="Right endpoint output" decoding="async">
+                  <div class="comparison-line"></div>
+                  <div class="comparison-handle">↔</div>
+                  <div class="comparison-badge left" id="badge-left"></div>
+                  <div class="comparison-badge right" id="badge-right"></div>
+                  <input id="comparison-range" type="range" min="0" max="100" value="50" aria-label="Image comparison divider">
+                </div>
+                <div class="comparison-slider"><span>A</span><input id="comparison-range-visible" type="range" min="0" max="100" value="50" aria-label="Image comparison divider, keyboard accessible"><span>B</span></div>
+              </div>
+              <div class="gallery-index" id="gallery-index"></div>
+              <p class="figure-caption" id="gallery-caption"></p>
+            </div>
+
+            <figure class="paper-figure" id="paper-figure-17">
+              <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_17.jpg" data-zoom-title="Figure 17 · Qualitative comparison of PrefixOPD and distillation baselines">
+                <img src="assets/rethinkopd/figures/fig_17.jpg" alt="Figure 17: Qualitative comparison of Student Init S0, DanceOPD, equal-compute DiffusionOPD, and PrefixOPD across local removal, text editing, and global restoration" decoding="async">
+              </button>
+              <figcaption><strong data-zh="Figure 17 · PrefixOPD 与蒸馏基线定性对比图。">Figure 17 · Qualitative comparison: PrefixOPD vs. baselines.</strong> <span data-zh="覆盖局部目标移除、招牌文字改色编辑与全局画质增强（标注 [0, 10] 编辑得分）。点击放大查看细节。">Matched examples across local object removal, signage text editing, and global restoration (showing [0, 10] editing scores). Click to zoom.</span></figcaption>
+            </figure>
+          </section>
+
+          <!-- 06 / CITATION -->
+          <section class="article-section" id="citation">
+            <div class="section-kicker" data-zh="06 / 引用">06 / CITATION</div>
+            <h2 data-zh="引用本研究">Citation</h2>
+            <div class="citation">
+              <div class="citation-head">
+                <span class="citation-lang">BibTeX</span>
+                <button type="button" class="copy-button" id="copy-bibtex" data-zh="复制 BibTeX">Copy BibTeX</button>
+              </div>
+              <pre id="bibtex-code"><span class="tok-k">@article</span>{<span class="tok-n">chow2026rethinkingopd</span>,
+  <span class="tok-f">title</span>   = {<span class="tok-s">Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</span>},
+  <span class="tok-f">author</span>  = {<span class="tok-s">Chow, Wei and Zhang, XiuYu and Wei, Yuxiang and Chen, Bo and Wang, Yingshuo and
+             Sun, Xian and Dong, Yifei and Zhang, Xuan and Chu, Meng and Li, Pengyu and
+             Li, Xin and Lu, Dongyue and Liang, Alan and Zhang, Ce and Cheng, Feng and
+             Li, Jason and Kong, Lingdong and Qu, Leigang and Chua, Tat-Seng</span>},
+  <span class="tok-f">journal</span> = {<span class="tok-s">arXiv preprint</span>},
+  <span class="tok-f">year</span>    = {<span class="tok-n">2026</span>}
+}</pre>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>RethinkOPD · <span data-zh="扩散模型 On-Policy 蒸馏的现象学分析、机制洞察与 PrefixOPD">Phenomenology, Insights &amp; PrefixOPD</span></span>
+      <a href="#paper-title" data-zh="返回顶部 ↑">Back to top ↑</a>
+      <a href="https://worldbench.github.io/" target="_blank" rel="noopener">Worldbench ↗</a>
+    </div>
+  </footer>
+
+  <dialog id="figure-viewer" class="figure-dialog" aria-labelledby="figure-viewer-title">
+    <div class="figure-dialog-head">
+      <span id="figure-viewer-title"></span>
+      <div class="figure-zoom-controls">
+        <button type="button" id="figure-zoom-out" aria-label="Zoom out">−</button>
+        <output id="figure-zoom-value">100%</output>
+        <button type="button" id="figure-zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <button type="button" id="figure-viewer-close" data-zh="关闭">Close</button>
+    </div>
+    <div class="figure-dialog-body"><img id="figure-viewer-image" alt=""></div>
+  </dialog>
+  <div id="chart-tip" class="tip" role="tooltip" hidden></div>
+</body>
+</html>

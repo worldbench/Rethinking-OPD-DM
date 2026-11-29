@@ -1,0 +1,1564 @@
+{
+  "reward/sd35/image-preference/clipscore": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-A/clipscore",
+    "rank": 96,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "reward/sd35/image-preference/direct": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-A/direct",
+    "rank": 96,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "reward/sd35/image-preference/hpsv2.1": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-A/hpsv2.1",
+    "rank": 96,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "reward/sd35/image-preference/pickscore": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-A/pickscore",
+    "rank": 96,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "reward/sd35/joint/ec4/direct": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-B/EC4/direct",
+    "rank": 96,
+    "route": "I2I-GLOBAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "reward/sd35/joint/ec4/i2i": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-B/EC4/i2i",
+    "rank": 96,
+    "route": "I2I-GLOBAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "reward/sd35/joint/ec4/t2i": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-B/EC4/t2i",
+    "rank": 96,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "reward/sd35/joint/ur2b/direct": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-B/UR2B/direct",
+    "rank": 96,
+    "route": "I2I-GLOBAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "reward/sd35/joint/ur2b/edit-r2": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-B/UR2B/edit-r2",
+    "rank": 96,
+    "route": "I2I-GLOBAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "reward/sd35/joint/ur2b/t2i": {
+    "alpha": 96,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "reward",
+    "path": "e5/E5-B/UR2B/t2i",
+    "rank": 96,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/ti/danceopd/final": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "danceopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TI-Dance/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/ti/diffusionopd/final": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "diffusionopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TI-Diffusion/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/ti/diffusionopd/time-matched": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "diffusionopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TI-Diffusion/time-matched",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/ti/flowopd/final": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "flowopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TI-Flow/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/ti/flowopd/time-matched": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "flowopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TI-Flow/time-matched",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/tim/danceopd/final": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "danceopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TIM-Dance/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/tim/diffusionopd/final": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "diffusionopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TIM-Diffusion/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/tim/diffusionopd/time-matched": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "diffusionopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TIM-Diffusion/time-matched",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/tim/flowopd/final": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "flowopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TIM-Flow/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/sd35/tim/flowopd/time-matched": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "flowopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-TIM-Flow/time-matched",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "student/zimage/ti/danceopd/final": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "danceopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TI-Dance/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "student/zimage/ti/diffusionopd/final": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "diffusionopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TI-Diffusion/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "student/zimage/ti/diffusionopd/time-matched": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "diffusionopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TI-Diffusion/time-matched",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "student/zimage/ti/flowopd/final": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "flowopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TI-Flow/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "student/zimage/ti/flowopd/time-matched": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "flowopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TI-Flow/time-matched",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "student/zimage/tim/danceopd/final": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "danceopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TIM-Dance/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "student/zimage/tim/diffusionopd/final": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "diffusionopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TIM-Diffusion/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "student/zimage/tim/diffusionopd/time-matched": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "diffusionopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TIM-Diffusion/time-matched",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "student/zimage/tim/flowopd/final": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "flowopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TIM-Flow/final",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "student/zimage/tim/flowopd/time-matched": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "student",
+    "opd_training": {
+      "guidance_scale": 1.0,
+      "method": "flowopd",
+      "rollout_steps": 10
+    },
+    "path": "students/B1-ZI-TIM-Flow/time-matched",
+    "rank": 32,
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/i2i-global": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/i2i-global",
+    "rank": 64,
+    "route": "I2I-GLOBAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/i2i-local": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/i2i-local",
+    "rank": 64,
+    "route": "I2I-LOCAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/i2i-text": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/i2i-text",
+    "rank": 64,
+    "route": "I2I-TEXT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/mi2i-composition": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/mi2i-composition",
+    "rank": 64,
+    "route": "MI2I-COMPOSITION",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/mi2i-identity": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/mi2i-identity",
+    "rank": 64,
+    "route": "MI2I-IDENTITY",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/mi2i-spatial": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/mi2i-spatial",
+    "rank": 64,
+    "route": "MI2I-SPATIAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/t2i-design": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/t2i-design",
+    "rank": 64,
+    "route": "T2I-DESIGN",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/t2i-general": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/t2i-general",
+    "rank": 64,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/t2i-portrait": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/t2i-portrait",
+    "rank": 64,
+    "route": "T2I-PORTRAIT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/t2i-realism": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/t2i-realism",
+    "rank": 64,
+    "route": "T2I-REALISM",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/sd35/t2i-text": {
+    "alpha": 64,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/sd35/t2i-text",
+    "rank": 64,
+    "route": "T2I-TEXT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/i2i-global": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/i2i-global",
+    "rank": 64,
+    "route": "I2I-GLOBAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/i2i-local": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/i2i-local",
+    "rank": 64,
+    "route": "I2I-LOCAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/i2i-text": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/i2i-text",
+    "rank": 64,
+    "route": "I2I-TEXT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/mi2i-composition": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/mi2i-composition",
+    "rank": 64,
+    "route": "MI2I-COMPOSITION",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/mi2i-identity": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/mi2i-identity",
+    "rank": 64,
+    "route": "MI2I-IDENTITY",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/mi2i-spatial": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/mi2i-spatial",
+    "rank": 64,
+    "route": "MI2I-SPATIAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/t2i-design": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/t2i-design",
+    "rank": 64,
+    "route": "T2I-DESIGN",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/t2i-general": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/t2i-general",
+    "rank": 64,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/t2i-portrait": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/t2i-portrait",
+    "rank": 64,
+    "route": "T2I-PORTRAIT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/t2i-realism": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/t2i-realism",
+    "rank": 64,
+    "route": "T2I-REALISM",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/rl/zimage/t2i-text": {
+    "alpha": 64,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/rl/zimage/t2i-text",
+    "rank": 64,
+    "route": "T2I-TEXT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/general-i2i": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/general-i2i",
+    "rank": 32,
+    "route": "GENERAL-I2I",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/general-mi2i": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/general-mi2i",
+    "rank": 32,
+    "route": "GENERAL-MI2I",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/i2i-global": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/i2i-global",
+    "rank": 32,
+    "route": "I2I-GLOBAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/i2i-local": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/i2i-local",
+    "rank": 32,
+    "route": "I2I-LOCAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/i2i-text": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/i2i-text",
+    "rank": 32,
+    "route": "I2I-TEXT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/mi2i-composition": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/mi2i-composition",
+    "rank": 32,
+    "route": "MI2I-COMPOSITION",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/mi2i-identity": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/mi2i-identity",
+    "rank": 32,
+    "route": "MI2I-IDENTITY",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/mi2i-spatial": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/mi2i-spatial",
+    "rank": 32,
+    "route": "MI2I-SPATIAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/t2i-design": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/t2i-design",
+    "rank": 32,
+    "route": "T2I-DESIGN",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/t2i-general": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/t2i-general",
+    "rank": 32,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/t2i-portrait": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/t2i-portrait",
+    "rank": 32,
+    "route": "T2I-PORTRAIT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/t2i-realism": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/t2i-realism",
+    "rank": 32,
+    "route": "T2I-REALISM",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/sd35/t2i-text": {
+    "alpha": 32,
+    "backbone": "sd35",
+    "base_model": {
+      "repo_id": "stabilityai/stable-diffusion-3.5-medium",
+      "revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/sd35/t2i-text",
+    "rank": 32,
+    "route": "T2I-TEXT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.5,
+      "max_sequence_length": 256,
+      "num_inference_steps": 40,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/general-i2i": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/general-i2i",
+    "rank": 32,
+    "route": "GENERAL-I2I",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/general-mi2i": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/general-mi2i",
+    "rank": 32,
+    "route": "GENERAL-MI2I",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/i2i-global": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/i2i-global",
+    "rank": 32,
+    "route": "I2I-GLOBAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/i2i-local": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/i2i-local",
+    "rank": 32,
+    "route": "I2I-LOCAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/i2i-text": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/i2i-text",
+    "rank": 32,
+    "route": "I2I-TEXT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/mi2i-composition": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/mi2i-composition",
+    "rank": 32,
+    "route": "MI2I-COMPOSITION",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/mi2i-identity": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/mi2i-identity",
+    "rank": 32,
+    "route": "MI2I-IDENTITY",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/mi2i-spatial": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/mi2i-spatial",
+    "rank": 32,
+    "route": "MI2I-SPATIAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/t2i-design": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/t2i-design",
+    "rank": 32,
+    "route": "T2I-DESIGN",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/t2i-general": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/t2i-general",
+    "rank": 32,
+    "route": "T2I-GENERAL",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/t2i-portrait": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/t2i-portrait",
+    "rank": 32,
+    "route": "T2I-PORTRAIT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/t2i-realism": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/t2i-realism",
+    "rank": 32,
+    "route": "T2I-REALISM",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  },
+  "teacher/sft/zimage/t2i-text": {
+    "alpha": 32,
+    "backbone": "zimage",
+    "base_model": {
+      "repo_id": "Tongyi-MAI/Z-Image",
+      "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021"
+    },
+    "kind": "teacher",
+    "path": "teachers/sft/zimage/t2i-text",
+    "rank": 32,
+    "route": "T2I-TEXT",
+    "source_card_inference": {
+      "cfg_normalization": false,
+      "guidance_scale": 4.0,
+      "max_sequence_length": 512,
+      "num_inference_steps": 50,
+      "resolution": 512
+    }
+  }
+}

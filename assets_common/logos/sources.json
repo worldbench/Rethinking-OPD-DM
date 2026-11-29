@@ -1,0 +1,62 @@
+[
+  {
+    "number": 1,
+    "name": "National University of Singapore",
+    "file": "nus.png",
+    "official_page": "https://www.nus.edu.sg/"
+  },
+  {
+    "number": 2,
+    "name": "The Hong Kong Polytechnic University",
+    "file": "polyu.png",
+    "official_page": "https://www.polyu.edu.hk/"
+  },
+  {
+    "number": 3,
+    "name": "University of California, Berkeley",
+    "file": "berkeley.png",
+    "official_page": "https://www.berkeley.edu/"
+  },
+  {
+    "number": 4,
+    "name": "Duke University",
+    "file": "duke.svg",
+    "official_page": "https://www.duke.edu/"
+  },
+  {
+    "number": 5,
+    "name": "University of Washington",
+    "file": "uw.png",
+    "official_page": "https://www.washington.edu/"
+  },
+  {
+    "number": 6,
+    "name": "The Hong Kong University of Science and Technology",
+    "file": "hkust.svg",
+    "official_page": "https://hkust.edu.hk/"
+  },
+  {
+    "number": 7,
+    "name": "Carnegie Mellon University",
+    "file": "cmu.png",
+    "official_page": "https://www.cmu.edu/"
+  },
+  {
+    "number": 8,
+    "name": "Independent Research",
+    "file": null,
+    "official_page": null
+  },
+  {
+    "number": 9,
+    "name": "The University of North Carolina at Chapel Hill",
+    "file": "unc.png",
+    "official_page": "https://www.unc.edu/"
+  },
+  {
+    "number": 10,
+    "name": "Nanyang Technological University",
+    "file": "ntu.png",
+    "official_page": "https://www.ntu.edu.sg/"
+  }
+]
