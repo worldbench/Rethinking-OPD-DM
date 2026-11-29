@@ -4,7 +4,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-resources/
+/resources/
 runs/
 outputs/
 .env
