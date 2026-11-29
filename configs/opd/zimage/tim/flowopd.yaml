@@ -1,0 +1,102 @@
+backend:
+  name: zimage
+  options:
+    implementation: diffusers
+    pretrained_model: ${ZIMAGE_BASE}
+    resolution: 512
+    rollout_steps: 10
+    guidance_scale: 1.0
+    mixed_precision: bf16
+    distributed_timeout_seconds: 3600
+    max_sequence_length: 512
+    gradient_checkpointing: true
+    lora_rank: 32
+    lora_alpha: 64
+    lora_target_modules:
+    - to_q
+    - to_k
+    - to_v
+    - to_out.0
+    max_references: 10
+    student_lora_sources:
+    - ${RETHINK_MODEL_ROOT}/teachers/rl/zimage/i2i-global
+    - ${RETHINK_MODEL_ROOT}/teachers/rl/zimage/mi2i-composition
+    student_lora_merge: mean
+    require_fused_dual_lora: true
+    pretrained_revision: 04cc4abb7c5069926f75c9bfde9ef43d49423021
+    dynamics: flow_sde
+    noise_level: 0.7
+losses:
+  representation:
+    enabled: false
+    weight: 0.0
+    layers: []
+data:
+  formal_prefix:
+    population_size_per_route: 3000
+    subset_start_per_route: 0
+    subset_size_per_route: 3000
+    expected_world_size: 8
+    seed: 2026
+  routes:
+  - name: T2I-GENERAL
+    dataset_dir: ${RETHINK_DATA_ROOT}/t2i-general
+  - name: I2I-GENERAL
+    dataset_dir: ${RETHINK_DATA_ROOT}/i2i-general
+  - name: MI2I-COMPOSITION
+    dataset_dir: ${RETHINK_DATA_ROOT}/mi2i-composition
+training:
+  output_dir: ${RETHINK_OUTPUT_ROOT}/opd/zimage/tim/flowopd
+  max_train_steps: 282
+  save_steps: 1
+  checkpoint_count: 5
+  micro_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  seed: 2026
+  log_every: 10
+  teacher_cfg_scale: 1.0
+  student_cfg_scale: 1.0
+  task_group: ZI-TIM
+  startup_checkpoint_step: 2
+teachers:
+- name: rt
+  teacher_bundle: ${RETHINK_MODEL_ROOT}/teachers/rl/zimage/t2i-general
+  lora_rank: 64
+  lora_alpha: 64
+  guidance_scale: 1.0
+- name: ri
+  teacher_bundle: ${RETHINK_MODEL_ROOT}/teachers/rl/zimage/i2i-global
+  lora_rank: 64
+  lora_alpha: 64
+  guidance_scale: 1.0
+- name: rm
+  teacher_bundle: ${RETHINK_MODEL_ROOT}/teachers/rl/zimage/mi2i-composition
+  lora_rank: 64
+  lora_alpha: 64
+  guidance_scale: 1.0
+routing:
+  require_explicit_route: true
+  routes:
+  - name: T2I-GENERAL
+    teacher: rt
+    anchor_teacher: rm
+  - name: I2I-GENERAL
+    teacher: ri
+    anchor_teacher: rm
+  - name: MI2I-COMPOSITION
+    teacher: rm
+    anchor_teacher: rm
+method:
+  name: flowopd
+  options:
+    objective: ppo
+    timestep_fraction: 1.0
+    kl_scale: -1.0
+    clip_range: 0.0001
+    advantage_clip: 5.0
+    mar_weight: 0.0
+    teacher_distance_denominator: noise_scale_squared
+    group_size: 16

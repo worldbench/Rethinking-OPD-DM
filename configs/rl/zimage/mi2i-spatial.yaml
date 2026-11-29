@@ -1,0 +1,52 @@
+version: 2
+seed: 2026
+route: MI2I-SPATIAL
+backbone: zimage
+teacher_config: configs/teachers/zimage/mi2i-spatial.yaml
+dataset_manifest: ${RETHINK_DATA_ROOT}/conditions/mi2i-spatial.jsonl
+dataset_manifest_sha256: auto
+reference_checkpoint: ${RETHINK_MODEL_ROOT}/teachers/sft/zimage/mi2i-spatial
+reward_endpoint: ${RETHINK_REWARD_ENDPOINT}
+reward_model: OpenGVLab/InternVL3_5-38B
+reward_model_revision: de99855be3642cd44fe97c9b72d70e5ce2c07f69
+reward_prompt_sha256: 777e752d086ec1d1d379d0d49fa945b9a069f1c8dae328f418aa01d77ef069e9
+output_dir: ${RETHINK_OUTPUT_ROOT}/teachers/rl/zimage/mi2i-spatial
+world_size: 6
+candidates_per_condition: 6
+conditions_per_update: 100
+condition_pool_size: 3000
+resolution: 512
+max_updates: 20
+learning_rate: 0.0003
+gradient_clip: 1.0
+beta: 0.1
+kl_weight: 0.0001
+weight_decay: 0.0001
+train_timesteps_per_sample: 9
+old_policy_decay_schedule: type1
+current_policy_ema_schedule: official_warmup_0p9
+timestep_min: 0.02
+timestep_max: 0.98
+sampler:
+  steps: 10
+  guidance_scale: 1.0
+  solver: flow
+checkpoint:
+  save_every_updates: 5
+  selection: endpoint_only
+reward_protocol: pointwise_score_tokens_v1
+unseen_probe_count: 0
+pairwise_orders: []
+algorithm: nft
+reward_readout: expectation
+reward_compute_dtype: float32
+reward_monitor:
+  enabled: false
+reward_batching: true
+reward_prefix_kv_cache: true
+reward_candidate_microbatch_size: 1
+reward_pipeline_concurrency: 1
+reward_eval_checkpoint_policy: all
+reward_recipe_status: accepted
+vae_execution_mode: fp32_deterministic
+data_release: public_3k_v1

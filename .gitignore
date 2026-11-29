@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+resources/
+runs/
+outputs/
+.env
+.DS_Store
+*.inspect.ndjson

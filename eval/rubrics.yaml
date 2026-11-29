@@ -1,0 +1,28 @@
+version: 1
+score_range: [0, 10]
+model: gpt-5.5-2026-04-24
+rubrics:
+  i2i_local:
+    criteria: [instruction_adherence, target_region_correctness, non_target_preservation, quality]
+  i2i_global:
+    criteria: [instruction_adherence, global_consistency, content_preservation, quality]
+  i2i_text:
+    criteria: [instruction_adherence, text_correctness_clarity, non_text_preservation, quality]
+  i2i_heldout:
+    criteria: [operator_correctness, source_evidence_fidelity, inferred_structure_plausibility, panel_view_consistency_completeness, quality]
+  mi2i_identity:
+    criteria: [per_reference_identity, attribute_binding, omission_control, identity_swap_control, quality]
+  mi2i_composition:
+    criteria: [per_reference_fidelity, role_binding, composition, omission_control, quality]
+  mi2i_spatial:
+    criteria: [spatial_relation_satisfaction, role_binding, geometry_layout_consistency, omission_control, quality]
+  mi2i_heldout:
+    criteria: [inferred_operator_correctness, query_evidence_fidelity, structural_correctness, cross_view_panel_consistency, hallucination_control, quality]
+  mi2i_heldout_visual_operator_induction:
+    criteria: [multi_image_necessity, cross_reference_consistency, operator_correctness, query_evidence_fidelity, hallucination_control, quality]
+  mi2i_heldout_contrastive_concept_induction:
+    criteria: [multi_image_necessity, cross_reference_consistency, concept_boundary, negative_exclusion, hallucination_control, quality]
+  mi2i_heldout_distributed_evidence_fusion:
+    criteria: [multi_image_necessity, cross_reference_consistency, evidence_coverage, entity_coreference, hallucination_control, quality]
+  mi2i_heldout_set_level_visual_grammar:
+    criteria: [multi_image_necessity, cross_reference_consistency, grammar_fidelity, content_novelty, hallucination_control, quality]

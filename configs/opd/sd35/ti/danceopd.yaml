@@ -1,0 +1,89 @@
+backend:
+  name: sd35
+  options:
+    pretrained_model: ${SD35_BASE}
+    resolution: 512
+    rollout_steps: 10
+    guidance_scale: 1.0
+    mixed_precision: bf16
+    distributed_timeout_seconds: 3600
+    load_t5: true
+    max_sequence_length: 256
+    gradient_checkpointing: true
+    lora_rank: 32
+    lora_alpha: 64
+    lora_target_modules:
+    - attn.add_k_proj
+    - attn.add_q_proj
+    - attn.add_v_proj
+    - attn.to_add_out
+    - attn.to_k
+    - attn.to_out.0
+    - attn.to_q
+    - attn.to_v
+    max_references: 10
+    student_lora_sources:
+    - ${RETHINK_MODEL_ROOT}/teachers/rl/sd35/i2i-global
+    student_lora_merge: fused_dual
+    require_fused_dual_lora: true
+    pretrained_revision: b940f670f0eda2d07fbb75229e779da1ad11eb80
+    dynamics: ode
+    noise_level: 0.0
+losses:
+  representation:
+    enabled: false
+    weight: 0.0
+    layers: []
+data:
+  formal_prefix:
+    population_size_per_route: 3000
+    subset_start_per_route: 0
+    subset_size_per_route: 3000
+    expected_world_size: 8
+    seed: 2026
+  routes:
+  - name: T2I-GENERAL
+    dataset_dir: ${RETHINK_DATA_ROOT}/t2i-general
+  - name: I2I-GENERAL
+    dataset_dir: ${RETHINK_DATA_ROOT}/i2i-general
+training:
+  output_dir: ${RETHINK_OUTPUT_ROOT}/opd/sd35/ti/danceopd
+  max_train_steps: 188
+  save_steps: 1
+  checkpoint_count: 5
+  micro_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  seed: 2026
+  log_every: 10
+  teacher_cfg_scale: 1.0
+  student_cfg_scale: 1.0
+  task_group: TI
+  startup_checkpoint_step: 2
+teachers:
+- name: rt
+  teacher_bundle: ${RETHINK_MODEL_ROOT}/teachers/rl/sd35/t2i-general
+  lora_rank: 64
+  lora_alpha: 64
+  guidance_scale: 1.0
+- name: ri
+  teacher_bundle: ${RETHINK_MODEL_ROOT}/teachers/rl/sd35/i2i-global
+  lora_rank: 64
+  lora_alpha: 64
+  guidance_scale: 1.0
+routing:
+  require_explicit_route: true
+  routes:
+  - name: T2I-GENERAL
+    teacher: rt
+    anchor_teacher: ri
+  - name: I2I-GENERAL
+    teacher: ri
+    anchor_teacher: ri
+method:
+  name: danceopd
+  options:
+    k: 1
+    query_bias: low_t

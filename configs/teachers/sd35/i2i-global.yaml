@@ -1,0 +1,57 @@
+version: 2
+seed: 2026
+route: I2I-GLOBAL
+backbone: sd35
+pretrained_model: ${SD35_BASE}
+pretrained_revision: b940f670f0eda2d07fbb75229e779da1ad11eb80
+output_dir: ${RETHINK_OUTPUT_ROOT}/teachers/sft/sd35/i2i-global
+require_persistent_paths: false
+training:
+  train_rows: 3000
+  num_train_epochs: 1
+  expected_world_size: 8
+  micro_batch_size: 1
+  formal_epoch_contract: false
+  resolution: 512
+  max_train_steps: 94
+  save_steps: 94
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  mixed_precision: bf16
+  gradient_checkpointing: true
+  lr_scheduler: constant_with_warmup
+  lr_warmup_steps: 20
+  load_t5: true
+  max_sequence_length: 256
+  weighting_scheme: logit_normal
+  precondition_outputs: true
+  logit_mean: 0.0
+  logit_std: 1.0
+  mode_scale: 1.29
+  checkpoint_steps: []
+lora:
+  rank: 32
+  alpha: 32
+  dropout: 0.0
+  target_modules:
+  - attn.add_k_proj
+  - attn.add_q_proj
+  - attn.add_v_proj
+  - attn.to_add_out
+  - attn.to_k
+  - attn.to_out.0
+  - attn.to_q
+  - attn.to_v
+inference:
+  resolution: 512
+  num_inference_steps: 40
+  guidance_scale: 4.5
+  cfg_normalization: false
+conditioning:
+  strategy: native_edit_tokens
+  max_references: 10
+release_contract: public_3k_v1
+dataset_dir: ${RETHINK_DATA_ROOT}/i2i-global
+parent_checkpoint: ${RETHINK_MODEL_ROOT}/teachers/sft/sd35/general-i2i

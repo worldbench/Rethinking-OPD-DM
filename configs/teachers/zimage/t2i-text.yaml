@@ -1,0 +1,51 @@
+version: 1
+seed: 2026
+route: T2I-TEXT
+backbone: zimage
+pretrained_model: ${ZIMAGE_BASE}
+pretrained_revision: 04cc4abb7c5069926f75c9bfde9ef43d49423021
+output_dir: ${RETHINK_OUTPUT_ROOT}/teachers/sft/zimage/t2i-text
+require_persistent_paths: false
+training:
+  train_rows: 3000
+  num_train_epochs: 1
+  expected_world_size: 8
+  micro_batch_size: 1
+  formal_epoch_contract: false
+  resolution: 512
+  max_train_steps: 94
+  save_steps: 94
+  checkpoint_steps: []
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  mixed_precision: bf16
+  gradient_checkpointing: false
+  lr_scheduler: constant_with_warmup
+  lr_warmup_steps: 20
+  max_sequence_length: 512
+  weighting_scheme: none
+  precondition_outputs: false
+  logit_mean: 0.0
+  logit_std: 1.0
+  mode_scale: 1.29
+lora:
+  rank: 32
+  alpha: 32
+  dropout: 0.0
+  target_modules:
+  - to_q
+  - to_k
+  - to_v
+  - to_out.0
+inference:
+  resolution: 512
+  num_inference_steps: 50
+  guidance_scale: 4.0
+  cfg_normalization: false
+conditioning:
+  strategy: none
+  max_references: 10
+release_contract: public_3k_v1
+dataset_dir: ${RETHINK_DATA_ROOT}/t2i-text
