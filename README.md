@@ -88,13 +88,13 @@ Through budget-controlled comparisons, held-out evaluation, frozen-trajectory in
 3. **Stronger narrow single-route RL teachers can teach weaker students:** Narrow single-route RL without cross-route regularization boosts teacher target scores by up to **+28.2%** (10/12 editing pairs) yet degrades held-out editing in **12/12 (100%)** pairs, reducing student held-out editing by up to **−42.5%**.
 4. **Distillation and joint RL are complementary:** Online joint RL preserves the broadest task profile when online rewards are available, whereas frozen-teacher distillation excels at modular capability consolidation without online reward servers (limiting within-interface HPSv2.1 general-T2I degradation from **30.6%** to **9.6%**, **+8.2%** over direct joint RL).
 
-Grounded in these mechanisms, we propose **PrefixOPD**, coupling task-asymmetric query timing, exact prefix rollout truncation (**81.8%** of editing forwards skipped — 9 of 11 forwards per 10-step trajectory — with exact gradients), and initialization-referenced target extrapolation ($\alpha=0.25$ on early editing queries).
+Grounded in these mechanisms, we propose **PrefixOPD**, coupling task-asymmetric query timing, prefix rollout truncation (**81.8%** of editing forwards skipped — 9 of 11 forwards per 10-step trajectory — while exactly preserving the corresponding full-rollout stop-gradient update), and initialization-referenced target extrapolation ($\alpha=0.25$ on early editing queries).
 
 ---
 
 ## 🌟 Highlights
 
-- **Asymmetric Prefix OPD (`prefixopd`):** Places T2I queries at low-noise late steps ($5.75\times$ wider $|\Delta\sigma_k|$) and editing queries at step $k=1$ ($80.2\%$ edit direction), truncates rollouts immediately after $k_{\max}$ with exact gradients, and applies $25\%$ initialization-referenced extrapolation ($\tilde{u}_k = u_k + 0.25(u_k - b_k)$).
+- **Asymmetric Prefix OPD (`prefixopd`):** Places T2I queries at low-noise late steps ($5.75\times$ wider $|\Delta\sigma_k|$) and editing queries at step $k=1$ ($80.2\%$ edit direction), truncates rollouts after $k_{\max}$ (exactly preserving the corresponding full-rollout stop-gradient update for causal, suffix-independent queries), and applies $25\%$ initialization-referenced extrapolation ($\tilde{u}_k = u_k + 0.25(u_k - b_k)$).
 - **Unified Multi-Method Trainer:** Native implementations of **`prefixopd`**, **`danceopd`**, **`diffusionopd`**, and **`flowopd`** (Flow-OPD) sharing explicit task routing, rank-32 LoRA training, and clean multi-image conditioning (up to 10 references) on both **SD3.5-Medium** and **original non-Turbo Z-Image**.
 - **Full Open-Source Ecosystem on Hugging Face:** **78 checkpoints** (48 SFT/RL specialist teachers, 20 OPD students, 10 reward & joint-RL policies), **33,000 paired training samples** across 11 routes, and a **13-route / 1,300-sample benchmark** with pinned judging metadata and native Q-Judger / GPT evaluation.
 
@@ -179,7 +179,7 @@ All 11 Parquet files share the self-contained schema `idx`, `mode`, `prompt`, `t
 Given a condition $x = (p, I^{\text{src}}, \mathbf{I}^{\text{ref}})$ routed to frozen teacher $T_r$ and frozen reference $B_r = S_0$ (student initialization), **PrefixOPD** aligns supervision with task-specific trajectory dynamics:
 
 1. **Task-asymmetric query placement:** Keep T2I queries at late low-noise steps ($\text{Beta}(5,2)$, where shifted solver steps $|\Delta\sigma_k|$ expand by $5.75\times$), and place editing queries at **step $k=1$** (first step after pure noise, where $80.2\%$ of target edit direction forms).
-2. **Exact prefix rollout truncation:** Terminate each student rollout immediately after $k_{\max} = \max \mathcal{I}_r$. Because velocity matching detaches rollout states, omitting unused suffix steps $k > k_{\max}$ yields **exact gradients** while skipping **81.8%** of editing forwards (cutting 10 rollout + 1 gradient forward down to 1 rollout + 1 gradient forward — 9 of 11 forwards per 10-step trajectory).
+2. **Prefix rollout truncation:** Terminate each student rollout immediately after $k_{\max} = \max \mathcal{I}_r$. For a causal ODE solver with suffix-independent query sets $\mathcal{I}_r$ and detached velocity targets (holding visited states and trajectory distribution $p_\theta$ fixed during differentiation), omitting unused suffix steps $k > k_{\max}$ **exactly preserves the stop-gradient update of the corresponding full rollout** while skipping **81.8%** of editing forwards (cutting 10 rollout + 1 gradient forward down to 1 rollout + 1 gradient forward — 9 of 11 forwards per 10-step trajectory).
 3. **Initialization-referenced target extrapolation:** Keep T2I targets unchanged ($\alpha_{\text{T2I}} = 0$) and apply mild $25\%$ extrapolation ($\alpha_{\text{I2I}} = 0.25$) referenced to student initialization $S_0$:
 
 $$\widetilde{u}_{r,k}(\lambda_r) = u_{r,k} + \alpha_r\bigl(u_{r,k} - b_{r,k}\bigr), \qquad \mathcal{L}_{\mathrm{vel}}(\theta) = \mathbb{E}_{x,\;\tau_{\le k_{\max}}}\!\left[\frac{1}{|\mathcal{I}_r|}\sum_{k \in \mathcal{I}_r}\operatorname{MSE}\!\bigl(v_\theta(\operatorname{sg}(z_k),\sigma_k,x),\;\operatorname{sg}(\widetilde{u}_{r,k})\bigr)\right].$$
@@ -188,7 +188,7 @@ Minimal pseudocode (`src/methods/prefixopd.py`):
 
 ```python
 indices = route_query_indices(route, rollout_steps, options)  # T2I: low-noise Beta(5,2); Edit: [1]
-trajectory = backend.prefix_rollout(sample, max(indices))     # exact prefix truncation (−81.8% edit fwds)
+trajectory = backend.prefix_rollout(sample, max(indices))     # prefix rollout truncation (−81.8% edit fwds)
 
 for k in indices:
     z_k = trajectory[k]
@@ -203,7 +203,7 @@ for k in indices:
 
 | Method | Config Key | Rollout & Query Policy | Objective |
 |:--|:--|:--|:--|
-| **PrefixOPD (ours)** | `prefixopd` | Exact prefix ODE truncation; T2I low-noise, Edit step $k=1$ | Velocity MSE + init-referenced extrapolation ($\alpha_{\text{edit}}=0.25$) |
+| **PrefixOPD (ours)** | `prefixopd` | Prefix ODE truncation (same stop-grad update); T2I low-noise, Edit step $k=1$ | Velocity MSE + init-referenced extrapolation ($\alpha_{\text{edit}}=0.25$) |
 | **DanceOPD** | `danceopd` | ODE rollout; sparse low-noise query ($K=1$) | Uniform velocity MSE |
 | **DiffusionOPD** | `diffusionopd` | ODE rollout; dense transition queries | Backbone-weighted transition-mean matching |
 | **Flow-OPD** | `flowopd` | Flow-SDE rollout; detached scalar KL advantages | Clipped PPO ratio + manifold anchor regularization (MAR) |
