@@ -402,8 +402,8 @@
                 <p data-zh="由于速度匹配对采样状态做 stop-grad，梯度仅依赖至最后查询步 kₘₐₓ；在 kₘₐₓ 后立即截断 rollout，将每条 10 步编辑轨迹从 11 次前向（10 rollout + 1 grad）压减至 2 次（跳过 9/11，−81.8%），梯度完全精确。">Terminating rollout collection immediately after k<sub>max</sub> optimizes the exact objective with zero gradient approximation while cutting each 10-step I2I trajectory from 11 forwards (10 rollout + 1 grad) to 2 (skipping 9 of 11 forwards, −81.8%).</p>
               </div>
               <div class="pillar-card">
-                <small data-zh="组件 03 / 目标外推">03 / REFERENCE EXTRAPOLATION</small>
-                <h3 data-zh="以初始化 S₀ 为参考的 25% 外推">Init-referenced extrapolation</h3>
+                <small data-zh="组件 03 / 目标外推">03 / TARGET EXTRAPOLATION</small>
+                <h3 data-zh="以初始化 S₀ 为参考的 25% 外推">Target extrapolation from S<sub>0</sub></h3>
                 <p data-zh="直接以学生初始化 S₀ 作为冻结参考 bₖ，T2I 保持 α=0 不变，早期编辑查询施加 α=0.25（λ=1.25）外推放大方向性教师更新。">Uses student initialization S<sub>0</sub> directly as frozen reference b<sub>k</sub>, keeping T2I unchanged (α=0) and applying 25% extrapolation (α=0.25) on early editing queries.</p>
               </div>
             </div>

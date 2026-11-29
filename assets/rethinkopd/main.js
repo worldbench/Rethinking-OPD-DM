@@ -625,9 +625,9 @@
       if (isPrefix) rbody += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10" fill="#125c4b" opacity="0.15"/>`;
       rbody += `<circle ${C.mark(tip)} cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isPrefix ? 6 : 4.8}" fill="${col}" stroke="#fff" stroke-width="1.6"/>`;
       let dx = 7, dy = 3, anchor = "start";
-      if (p.label === "PrefixOPD (ours)") { dx = 0; dy = 18; anchor = "middle"; }
-      else if (p.label === "DanceOPD (λ=2)") { dx = 0; dy = -10; anchor = "middle"; }
-      else if (p.label === "DanceOPD") { dx = -9; dy = -4; anchor = "end"; }
+      if (p.label === "PrefixOPD (ours)") { dx = 0; dy = 19; anchor = "middle"; }
+      else if (p.label === "DanceOPD (λ=2)") { dx = -8; dy = -11; anchor = "end"; }
+      else if (p.label === "DanceOPD") { dx = -9; dy = 1; anchor = "end"; }
       else if (p.label === "DiffusionOPD") { dx = 8; dy = 13; }
       else if (p.label === "DiffusionOPD eq.") { dx = 0; dy = -9; anchor = "middle"; }
       rbody += C.text(cx + dx, cy + dy, p.label.replace(" (ours)", ""), `font-size="${isPrefix ? 10.5 : 9.5}" font-weight="${isPrefix ? "700" : "500"}" fill="${isPrefix ? "#125c4b" : "#3c4043"}" text-anchor="${anchor}"`);
@@ -680,19 +680,43 @@
     const leftScore = current.scores ? ` · Score ${current.scores[state.left]}` : "";
     const rightScore = current.scores ? ` · Score ${current.scores[state.right]}` : "";
 
+    const swapImg = (el, src, alt) => {
+      el.alt = alt;
+      if (el.dataset.targetSrc === src && el.complete && el.naturalWidth > 0) {
+        el.classList.remove("is-loading");
+        return;
+      }
+      const reqId = String((Number(el.dataset.reqId) || 0) + 1);
+      el.dataset.reqId = reqId;
+      el.dataset.targetSrc = src;
+      el.classList.add("is-loading");
+      const loader = new Image();
+      loader.onload = () => {
+        if (el.dataset.reqId !== reqId) return;
+        el.src = src;
+        el.classList.remove("is-loading");
+      };
+      loader.onerror = () => {
+        if (el.dataset.reqId !== reqId) return;
+        el.src = src;
+        el.classList.remove("is-loading");
+      };
+      loader.src = src;
+    };
+
     if (gallery.hasInput !== false && current.images[0]) {
       $("gallery-input").hidden = false;
-      $("gallery-input").src = current.images[0];
-      $("gallery-input").alt = t("Original source image", "原始源图像");
+      swapImg($("gallery-input"), current.images[0], t("Original source image", "原始源图像"));
     } else {
       $("gallery-input").hidden = true;
     }
     $("gallery-prompt").textContent = current.prompt || current.label;
     $("gallery-suite").textContent = (current.suite || t("MULTI-TEACHER DISTILLATION", "多教师蒸馏")) + " · SEED 2026";
-    $("comparison-left").src = current.images[state.left];
-    $("comparison-right").src = current.images[state.right];
-    $("comparison-left").alt = leftCol + " — " + current.label;
-    $("comparison-right").alt = rightCol + " — " + current.label;
+    swapImg($("comparison-left"), current.images[state.left], leftCol + " — " + current.label);
+    swapImg($("comparison-right"), current.images[state.right], rightCol + " — " + current.label);
+    if (rebuild) {
+      gallery.cases.forEach(c => (c.images || []).forEach(src => { if (src) { const p = new Image(); p.src = src; } }));
+    }
     $("badge-left").textContent = leftCol + (leftScore && current.scores[state.left] !== "Input" ? leftScore : "");
     $("badge-right").textContent = rightCol + (rightScore && current.scores[state.right] !== "Input" ? rightScore : "");
     $("gallery-index").innerHTML = gallery.cases

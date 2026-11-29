@@ -5,14 +5,13 @@
 ## 本地预览
 
 ```bash
-cd html
 python3 -m http.server 8000 --bind 127.0.0.1
-# 打开 http://127.0.0.1:8000/rethinkopd.html
+# 打开 http://127.0.0.1:8000/
 ```
 
 ## 与最新 Overleaf 论文同步内容
 
-本页面已按 Overleaf 最新版技术报告（项目 `6abba730c9f34738692a1679`，commit `afaed0c`）全面更新：
+本页面已按 Overleaf 最新版技术报告全面同步：
 
 - **作者与机构**：全部 19 位作者与 10 所机构（NUS、PolyU、UC Berkeley、Duke、UW、HKUST、CMU、Independent Research、UNC-Chapel Hill、NTU）及对应官方 logo（含从 Overleaf 渲染的 PolyU / CMU / NTU / UNC 与更新版 UW 高清透明 logo）。
 - **核心叙事与方法**：完整覆盖扩散 OPD 现象学分析（等时间/等数据预算翻转 17/52、单轨迹查询数解释 83.0% / 密集速度匹配 +10.9%、held-out 72.2%、TIM 深层解码块 CKA 对齐）、底层机制（冻结轨迹干预 `k=1` 锁定 80.2% 编辑方向、5.75× 求解步长放大与低噪声 10/13 路线领先、12/12 无跨路线正则单路线 RL held-out 遗忘与两条选师法则）、在线 Joint RL 与多奖励蒸馏边界，以及提出的 **PrefixOPD**（−44.5% 活跃训练时间、跳过 9/11 编辑前向、+15.5% 三路线编辑诊断套件、+23.6% 结构保持、+28.7% 最弱准则、+9.3% 全 8 路线编辑、+3.7% T2I、近半算力超越等数据 λ=2 外推，以及 GPT-5.5 vs. InternVL2.5-8B 跨评委一致性 r=0.928 / 85.9%）。
