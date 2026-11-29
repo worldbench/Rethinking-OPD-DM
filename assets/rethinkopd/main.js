@@ -110,7 +110,7 @@
 
     body += C.text(458, 32, isPrefix
       ? (isEdit
-        ? t("STEP k=1 EDIT QUERY · 9 OF 11 FORWARDS SKIPPED (−81.8%, EXACT GRAD)", "第 k=1 步编辑查询 · 跳过 9/11 前向（−81.8%，零梯度近似）")
+        ? t("STEP k=1 EDIT QUERY · 9 OF 11 FORWARDS SKIPPED (−81.8%, SAME STOP-GRAD UPDATE)", "第 k=1 步编辑查询 · 跳过 9/11 前向（−81.8%，等价 stop-grad 更新）")
         : s < 1.35
         ? t("UNSHIFTED T2I (s≈1.0) · UNIFORM |Δσₖ| REVERSES TIMING TOWARD k=1", "无偏移 T2I (s≈1.0) · 均匀 |Δσₖ| 使最优时机反转向 k=1")
         : t(`LATE LOW-NOISE T2I QUERY · ${lateEarlyRatio.toFixed(2)}× WIDER SOLVER |Δσₖ|`, `晚期低噪声 T2I 查询 · ${lateEarlyRatio.toFixed(2)}× 更宽求解步长 |Δσₖ|`))
@@ -153,8 +153,8 @@
     const qx = nodeX(queryIdx);
     body += `<path d="M${qx.toFixed(1)} ${baseY + 25}V166H323V148" fill="none" stroke="#c98520" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arw-gold)"/>`;
     const targetLabel = extrapolated
-      ? t("Exact gradient · ũₖ = uₖ + 0.25(uₖ − bₖ)  (ref b = S₀)", "精确梯度 · ũₖ = uₖ + 0.25(uₖ − bₖ)（参考 b = S₀）")
-      : t("Exact gradient · target uₖ  (α = 0, no extrapolation on T2I)", "精确梯度 · 目标 uₖ（T2I 保持 α = 0）");
+      ? t("Same stop-grad update · ũₖ = uₖ + 0.25(uₖ − bₖ)  (ref b = S₀)", "等价 stop-grad 更新 · ũₖ = uₖ + 0.25(uₖ − bₖ)（参考 b = S₀）")
+      : t("Same stop-grad update · target uₖ  (α = 0, no extrapolation on T2I)", "等价 stop-grad 更新 · 目标 uₖ（T2I 保持 α = 0）");
     body += C.text(590, 189, targetLabel, 'font-size="11" font-weight="600" fill="#9a6312" text-anchor="middle"');
 
     $("routing-diagram").innerHTML = C.svg(860, 204, body, t("PrefixOPD asymmetric routing and shifted schedule simulator", "PrefixOPD 非对称路由与位移调度交互模拟器"));

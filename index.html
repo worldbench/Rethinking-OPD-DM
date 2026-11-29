@@ -155,7 +155,7 @@
               <button type="button" class="figure-zoom-btn" data-zoom-src="assets/rethinkopd/figures/fig_02.png" data-zoom-title="Figure 2 · Overview of multi-teacher distillation and PrefixOPD">
                 <img src="assets/rethinkopd/figures/fig_02.png" alt="Figure 2: Specialist teacher filtering, on-policy transfer, and PrefixOPD asymmetric timing, truncation, and extrapolation" decoding="async">
               </button>
-              <figcaption><strong data-zh="Figure 2 · 多教师蒸馏与 PrefixOPD 总览。">Figure 2 · Overview of multi-teacher distillation and PrefixOPD.</strong> <span data-zh="(a) 按目标增益与跨路线保留率（规则 1 与规则 2）筛选专家教师；(b) 路由冻结教师在学生状态 zₖ 上提供速度监督；(c) PrefixOPD 结合非对称查询时刻（T2I 晚期低噪声 / I2I 第 1 步）、精确前缀截断（跳过 8 个后缀步）与基于初始化参考 S₀ 的目标外推 ũₖ = uₖ + α(uₖ − bₖ)。">(a) Specialist teachers are filtered by target gain and non-target retention (Rules 1 &amp; 2). (b) The routed teacher supervises student-visited states z<sub>k</sub>. (c) PrefixOPD combines asymmetric timing (late low-noise T2I vs. step k=1 I2I), exact prefix truncation (skipping 8 suffix steps), and initialization-referenced target extrapolation ũ<sub>k</sub> = u<sub>k</sub> + α(u<sub>k</sub> − b<sub>k</sub>).</span></figcaption>
+              <figcaption><strong data-zh="Figure 2 · 多教师蒸馏与 PrefixOPD 总览。">Figure 2 · Overview of multi-teacher distillation and PrefixOPD.</strong> <span data-zh="(a) 按目标增益与跨路线保留率（规则 1 与规则 2）筛选专家教师；(b) 路由冻结教师在学生状态 zₖ 上提供速度监督；(c) PrefixOPD 结合非对称查询时刻（T2I 晚期低噪声 / I2I 第 1 步）、前缀 rollout 截断（跳过 8 个后缀步）与基于初始化参考 S₀ 的目标外推 ũₖ = uₖ + α(uₖ − bₖ)。">(a) Specialist teachers are filtered by target gain and non-target retention (Rules 1 &amp; 2). (b) The routed teacher supervises student-visited states z<sub>k</sub>. (c) PrefixOPD combines asymmetric timing (late low-noise T2I vs. step k=1 I2I), prefix rollout truncation (skipping 8 suffix steps), and initialization-referenced target extrapolation ũ<sub>k</sub> = u<sub>k</sub> + α(u<sub>k</sub> − b<sub>k</sub>).</span></figcaption>
             </figure>
 
             <div class="chart-card">
@@ -397,9 +397,9 @@
                 <p data-zh="T2I 保持在 5.75× 步长放大的晚期低噪声步（Beta(5,2)）；I2I/编辑置于纯噪声后的第 1 步（k=1），恰好对齐 80.2% 编辑方向形成点。">Keeps T2I queries at late low-noise steps where solver steps expand 5.75×, while placing editing queries at step k=1 where 80.2% of target edit direction forms.</p>
               </div>
               <div class="pillar-card">
-                <small data-zh="组件 02 / 精确前缀截断">02 / EXACT PREFIX ROLLOUT</small>
-                <h3 data-zh="零近似跳过 81.8% 编辑前向">Exact prefix rollout truncation</h3>
-                <p data-zh="由于速度匹配对采样状态做 stop-grad，梯度仅依赖至最后查询步 kₘₐₓ；在 kₘₐₓ 后立即截断 rollout，将每条 10 步编辑轨迹从 11 次前向（10 rollout + 1 grad）压减至 2 次（跳过 9/11，−81.8%），梯度完全精确。">Terminating rollout collection immediately after k<sub>max</sub> optimizes the exact objective with zero gradient approximation while cutting each 10-step I2I trajectory from 11 forwards (10 rollout + 1 grad) to 2 (skipping 9 of 11 forwards, −81.8%).</p>
+                <small data-zh="组件 02 / 前缀截断">02 / PREFIX ROLLOUT TRUNCATION</small>
+                <h3 data-zh="跳过 81.8% 编辑前向">Prefix rollout truncation</h3>
+                <p data-zh="在因果求解器、与后缀无关的查询时刻及 stop-grad 局部速度损失下，在 kₘₐₓ 后截断 rollout 可精确保持对应完整 rollout 的 stop-grad 更新（固定轨迹分布 p_θ 与已访问状态），将每条 10 步编辑轨迹从 11 次前向（10+1）压减至 2 次（跳过 9/11，−81.8%）。">With a causal ODE solver, suffix-independent queries, and detached targets, terminating rollout collection after k<sub>max</sub> exactly preserves the stop-gradient update of the corresponding full rollout (holding p<sub>θ</sub> and visited states fixed), cutting each 10-step I2I trajectory from 11 forwards to 2 (skipping 9 of 11, −81.8%).</p>
               </div>
               <div class="pillar-card">
                 <small data-zh="组件 03 / 目标外推">03 / TARGET EXTRAPOLATION</small>
