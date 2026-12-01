@@ -35,6 +35,9 @@
 <p align="center"><sub><sup>†</sup> Corresponding author</sub></p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2611.39838">
+    <img src="https://img.shields.io/badge/arXiv-2611.39838-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv">
+  </a>
   <a href="https://worldbench.github.io/Rethinking-OPD-DM/">
     <img src="https://img.shields.io/badge/Project-Page-3B82F6?style=for-the-badge&logo=githubpages&logoColor=white" alt="Project Page">
   </a>
@@ -538,11 +541,14 @@ rethink-eval aggregate \
 ## 📚 Citation
 
 ```bibtex
-@article{chow2026rethinkingopd,
+@misc{chow2026rethinkingonpolicydistillationdiffusion,
   title={Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights},
-  author={Chow, Wei and Zhang, XiuYu and Wei, Yuxiang and Chen, Bo and Wang, Yingshuo and Sun, Xian and Dong, Yifei and Zhang, Xuan and Chu, Meng and Li, Pengyu and Li, Xin and Lu, Dongyue and Liang, Alan and Zhang, Ce and Cheng, Feng and Li, Jason and Kong, Lingdong and Qu, Leigang and Chua, Tat-Seng},
-  journal={arXiv preprint},
-  year={2026}
+  author={Wei Chow and XiuYu Zhang and Yuxiang Wei and Bo Chen and Yingshuo Wang and Xian Sun and Yifei Dong and Xuan Zhang and Meng Chu and Pengyu Li and Xin Li and Dongyue Lu and Alan Liang and Ce Zhang and Feng Cheng and Jason Li and Lingdong Kong and Leigang Qu and Tat-Seng Chua},
+  year={2026},
+  eprint={2611.39838},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2611.39838}
 }
 ```
 
