@@ -185,7 +185,9 @@ Given a condition $x = (p, I^{\text{src}}, \mathbf{I}^{\text{ref}})$ routed to f
 2. **Prefix rollout truncation:** Terminate each student rollout immediately after $k_{\max} = \max \mathcal{I}_r$. For a causal ODE solver with suffix-independent query sets $\mathcal{I}_r$ and detached velocity targets (holding visited states and trajectory distribution $p_\theta$ fixed during differentiation), omitting unused suffix steps $k > k_{\max}$ **exactly preserves the stop-gradient update of the corresponding full rollout** while skipping **81.8%** of editing forwards (cutting 10 rollout + 1 gradient forward down to 1 rollout + 1 gradient forward — 9 of 11 forwards per 10-step trajectory).
 3. **Initialization-referenced target extrapolation:** Keep T2I targets unchanged ($\alpha_{\text{T2I}} = 0$) and apply mild $25\%$ extrapolation ($\alpha_{\text{I2I}} = 0.25$) referenced to student initialization $S_0$:
 
-$$\widetilde{u}_{r,k}(\lambda_r) = u_{r,k} + \alpha_r\bigl(u_{r,k} - b_{r,k}\bigr), \qquad \mathcal{L}_{\mathrm{vel}}(\theta) = \mathbb{E}_{x,\;\tau_{\le k_{\max}}}\!\left[\frac{1}{|\mathcal{I}_r|}\sum_{k \in \mathcal{I}_r}\operatorname{MSE}\!\bigl(v_\theta(\operatorname{sg}(z_k),\sigma_k,x),\;\operatorname{sg}(\widetilde{u}_{r,k})\bigr)\right].$$
+```math
+\widetilde{u}_{r,k}(\lambda_r) = u_{r,k} + \alpha_r\bigl(u_{r,k} - b_{r,k}\bigr), \qquad \mathcal{L}_{\mathrm{vel}}(\theta) = \mathbb{E}_{x,\,\tau_{\le k_{\max}}}\left[\frac{1}{|\mathcal{I}_r|}\sum_{k \in \mathcal{I}_r}\mathrm{MSE}\bigl(v_\theta(\mathrm{sg}(z_k),\sigma_k,x),\,\mathrm{sg}(\widetilde{u}_{r,k})\bigr)\right].
+```
 
 Minimal pseudocode (`src/methods/prefixopd.py`):
 
@@ -293,7 +295,7 @@ Evaluated across the three-route editing diagnostic suite (`I2I-Text`, `MI2I-Spa
 
 ---
 
-## ⚙️ Installation
+## 🔧 Installation
 
 Python 3.11+ and CUDA GPUs are recommended for training and generation.
 
