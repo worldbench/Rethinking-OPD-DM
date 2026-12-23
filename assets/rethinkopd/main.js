@@ -64,7 +64,7 @@
   function renderDiagram() {
     const teacherLabels = {
       T2I: t("T2I specialist", "文本生成专家"),
-      I2I: t("Edit specialist (Rules 1 & 2)", "图像编辑专家（规则 1 & 2）"),
+      I2I: t("Edit specialist", "图像编辑专家"),
       MI2I: t("MI2I composition specialist", "多图组合专家"),
     };
     const isPrefix = state.mode === "prefix";
@@ -82,8 +82,8 @@
     const fwdsSavedPct = isPrefix && isEdit ? 81.8 : Math.round(((11 - fwdsUsed) / 11) * 1000) / 10;
 
     $("shift-value").textContent = `s = ${s.toFixed(1)}`;
-    $("shift-ratio-pill").innerHTML = `${t("Late / early |Δσ|:", "晚/早期步长比：")} <b>${lateEarlyRatio.toFixed(2)}×</b>`;
-    $("shift-fwd-pill").innerHTML = `${t("Student forwards:", "学生前向次数：")} <b>${fwdsUsed} / 11</b> ${fwdsSavedPct > 0 ? `(−${fwdsSavedPct.toFixed(1)}%)` : t("(full)", "(完整)")}`;
+    $("shift-ratio-pill").innerHTML = `${t("Late vs. early step:", "晚早期步长比：")} <b>${lateEarlyRatio.toFixed(2)} ${t("times", "倍")}</b>`;
+    $("shift-fwd-pill").innerHTML = `${t("Student forwards:", "学生前向次数：")} <b>${fwdsUsed} / 11</b> ${fwdsSavedPct > 0 ? t(`· saves ${fwdsSavedPct.toFixed(1)}%`, `· 节省 ${fwdsSavedPct.toFixed(1)}%`) : t("· full rollout", "· 完整轨迹")}`;
 
     const modes = ["T2I", "I2I", "MI2I"], selected = modes.indexOf(state.route), ty = 22 + selected * 62;
     let body = `<defs>
@@ -110,11 +110,11 @@
 
     body += C.text(458, 32, isPrefix
       ? (isEdit
-        ? t("STEP k=1 EDIT QUERY · 9 OF 11 FORWARDS SKIPPED (−81.8%, SAME STOP-GRAD UPDATE)", "第 k=1 步编辑查询 · 跳过 9/11 前向（−81.8%，等价 stop-grad 更新）")
+        ? t("Step 1 edit query · skips 9 of 11 forwards · same stop-grad update", "第 1 步编辑查询 · 跳过 9/11 前向 · 等价 stop-grad 更新")
         : s < 1.35
-        ? t("UNSHIFTED T2I (s≈1.0) · UNIFORM |Δσₖ| REVERSES TIMING TOWARD k=1", "无偏移 T2I (s≈1.0) · 均匀 |Δσₖ| 使最优时机反转向 k=1")
-        : t(`LATE LOW-NOISE T2I QUERY · ${lateEarlyRatio.toFixed(2)}× WIDER SOLVER |Δσₖ|`, `晚期低噪声 T2I 查询 · ${lateEarlyRatio.toFixed(2)}× 更宽求解步长 |Δσₖ|`))
-      : t("SYMMETRIC FULL ROLLOUT · ALL 10 STEPS EXECUTED (11 FORWARDS)", "对称完整 ROLLOUT · 执行全部 10 步（11 次前向）"),
+        ? t("Unshifted T2I at s=1.0 · uniform steps flip optimal timing to step 1", "无偏移 T2I · 均匀步长使最优时机反转向第 1 步")
+        : t(`Late low-noise T2I query · ${lateEarlyRatio.toFixed(2)} times wider solver step`, `晚期低噪声 T2I 查询 · 求解步长扩大 ${lateEarlyRatio.toFixed(2)} 倍`))
+      : t("Full rollout · runs all 10 steps and 11 forwards", "完整轨迹 · 跑完 10 步共 11 次前向"),
       'font-size="9.5" font-weight="700" fill="' + (isPrefix ? "#125c4b" : "#5f6368") + '"');
 
     // Proportional interval bar scaled by actual shifted sigma(t; s)!
@@ -153,8 +153,8 @@
     const qx = nodeX(queryIdx);
     body += `<path d="M${qx.toFixed(1)} ${baseY + 25}V166H323V148" fill="none" stroke="#c98520" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arw-gold)"/>`;
     const targetLabel = extrapolated
-      ? t("Same stop-grad update · ũₖ = uₖ + 0.25(uₖ − bₖ)  (ref b = S₀)", "等价 stop-grad 更新 · ũₖ = uₖ + 0.25(uₖ − bₖ)（参考 b = S₀）")
-      : t("Same stop-grad update · target uₖ  (α = 0, no extrapolation on T2I)", "等价 stop-grad 更新 · 目标 uₖ（T2I 保持 α = 0）");
+      ? t("Same stop-grad update · 25% extrapolation from S₀", "等价 stop-grad 更新 · 以 S₀ 为锚外推 25%")
+      : t("Same stop-grad update · direct teacher target on T2I", "等价 stop-grad 更新 · T2I 直接使用教师目标");
     body += C.text(590, 189, targetLabel, 'font-size="11" font-weight="600" fill="#9a6312" text-anchor="middle"');
 
     $("routing-diagram").innerHTML = C.svg(860, 204, body, t("PrefixOPD asymmetric routing and shifted schedule simulator", "PrefixOPD 非对称路由与位移调度交互模拟器"));
@@ -276,7 +276,7 @@
       );
       $("temporal-legend").innerHTML =
         `<span class="legend-item"><i class="swatch" style="background:#125c4b"></i>${C.esc(t("Low noise (10/13 wins)", "低噪声（10/13 胜）"))}</span>`
-        + `<span class="legend-item"><i class="swatch" style="background:#d0897d"></i>${C.esc(t("Solver-damped controls (0/13)", "求解器对照（0/13 胜）"))}</span>`;
+        + `<span class="legend-item"><i class="swatch" style="background:#d0897d"></i>${C.esc(t("Solver-damped controls · 0 wins", "求解器对照 · 0 胜"))}</span>`;
     }
   }
 
@@ -427,11 +427,11 @@
     // Right: Crisp zero-clip metric bars with metric switcher
     const mKey = state.prefixMetric;
     const meta = {
-      editMean: { unit: "", digits: 3, title: t("Edit (3-rt) ↑", "三路线编辑 ↑") },
-      structure: { unit: "", digits: 3, title: t("Structure ↑", "结构保持 ↑") },
-      editMin: { unit: "", digits: 3, title: t("Edit Min ↑", "最弱准则 ↑") },
-      t2iMean: { unit: "", digits: 3, title: t("T2I Mean ↑", "T2I 均值 ↑") },
-      gpuHours: { unit: "h", digits: 1, title: t("GPU-hours ↓", "训练时间 ↓") },
+      editMean: { unit: "", digits: 3, title: t("3-Route Edit", "三路线编辑") },
+      structure: { unit: "", digits: 3, title: t("Structure", "结构保持") },
+      editMin: { unit: "", digits: 3, title: t("Edit Min", "最弱准则") },
+      t2iMean: { unit: "", digits: 3, title: t("T2I Mean", "文生图均值") },
+      gpuHours: { unit: "h", digits: 1, title: t("GPU-hours", "训练时间") },
     }[mKey];
 
     $("prefix-edit-chart").innerHTML = C.horizontalBars(
@@ -447,11 +447,11 @@
 
     $("prefix-primary-table").innerHTML = `<table><thead><tr>
       <th>${t("Configuration", "配置")}</th>
-      <th>GPU-h ↓</th>
-      <th>${t("Edit (3-rt) ↑", "三路线编辑 ↑")}</th>
-      <th>${t("Structure ↑", "结构保持 ↑")}</th>
-      <th>${t("Edit Min ↑", "最弱准则 ↑")}</th>
-      <th>${t("T2I Mean ↑", "T2I 均值 ↑")}</th>
+      <th>${t("GPU-hours", "训练耗时")}</th>
+      <th>${t("3-Route Edit", "三路线编辑")}</th>
+      <th>${t("Structure", "结构保持")}</th>
+      <th>${t("Edit Min", "最弱准则")}</th>
+      <th>${t("T2I Mean", "文生图均值")}</th>
     </tr></thead><tbody>${rows
       .map(
         r => `<tr${r.highlight ? ' class="highlight"' : ""}>

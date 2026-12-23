@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Awesome Diffusion On-Policy Distillation — an evidence-audited 94-paper Diffusion OPD catalog, interactive 6-stage OPD loop blueprint, paradigm lineage atlas, and verified per-paper institution badges.">
+  <meta property="og:title" content="Awesome Diffusion On-Policy Distillation — Interactive Paradigm Atlas & Field Guide">
+  <meta property="og:description" content="94 verified primary Diffusion OPD & OPSD papers across 51 institutions with an interactive 6-stage optimization loop and 129-link paradigm lineage graph spanning Image/Flow, Discrete dLLM, Video/Multimodal, and 3D/Robotics/Audio.">
+  <meta property="og:type" content="website">
+  <title>OPD in DM — Diffusion On-Policy Distillation Survey</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/rethinkopd/icon.svg">
+  <link rel="stylesheet" href="../assets_common/css/research-fonts.css">
+  <link rel="stylesheet" href="../assets_common/css/research-page.css">
+  <link rel="stylesheet" href="../assets_common/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/opd-hub/style.css?v=5c812a8d32">
+  <script>window.OPD_HUB_LOGO_BASE = "../assets_common/logos/"; window.OPD_HUB_ASSET_VER = "5c812a8d32";</script>
+  <script defer src="../assets_common/katex/katex.min.js"></script>
+  <script defer src="../assets/opd-hub/data.js?v=5c812a8d32"></script>
+  <script defer src="../assets/opd-hub/main.js?v=5c812a8d32"></script>
+</head>
+<body class="research-page hub-page">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#lineage" data-zh="跳至范式大图">Skip to paradigm atlas</a>
+
+  <!-- Crisp official brand SVG icons -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+    <symbol id="icon-arxiv" viewBox="0 0 24 24">
+      <path fill="#b31b1b" d="M3.84 1.38a.92.92 0 0 0-.67 1.56l6.76 7.05-6.6 6.89a.92.92 0 1 0 1.33 1.28l6.58-6.86 6.82 7.12a.92.92 0 1 0 1.33-1.28l-6.83-7.13 6.32-6.6a.92.92 0 1 0-1.33-1.28l-6.31 6.58L4.5 1.66a.92.92 0 0 0-.66-.28Z"/>
+      <path fill="#6d6e71" opacity=".88" d="M19.86 1.54a1.05 1.05 0 0 0-.77.33L12.1 9.15l1.46 1.52 7.05-7.35a1.05 1.05 0 0 0-.75-1.78ZM10.48 10.85l-6.95 7.26a1.05 1.05 0 1 0 1.52 1.45l6.94-7.24-1.51-1.47Z"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+    </symbol>
+    <symbol id="icon-hf" viewBox="0 0 24 24">
+      <circle cx="12" cy="11.5" r="8.6" fill="#ffd21e" stroke="#202124" stroke-width="1.35"/>
+      <circle cx="9.2" cy="9.8" r="1.15" fill="#202124"/>
+      <circle cx="14.8" cy="9.8" r="1.15" fill="#202124"/>
+      <ellipse cx="7.4" cy="11.7" rx="1.25" ry=".75" fill="#ff9d00" opacity=".65"/>
+      <ellipse cx="16.6" cy="11.7" rx="1.25" ry=".75" fill="#ff9d00" opacity=".65"/>
+      <path d="M8.8 13.1c.8 1.55 2.05 2.2 3.2 2.2s2.4-.65 3.2-2.2" fill="none" stroke="#202124" stroke-width="1.35" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3.5 12h17M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="icon-json" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2m8-16h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2"/>
+    </symbol>
+    <symbol id="icon-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <polygon points="15.5,8.5 13.3,13.3 8.5,15.5 10.7,10.7" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs></svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-group">
+        <a class="brand" href="https://worldbench.github.io/" target="_blank" rel="noopener" aria-label="Worldbench home">
+          <img class="brand-emblem" src="../assets_common/logos/worldbench-circle.png" alt="WorldBench">
+          <span>Worldbench</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="nav-parent-link" href="../" data-zh="← Rethinking-OPD-DM 主页">← Rethinking-OPD-DM</a>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#paradigm" data-zh="OPD 范式图">OPD Loop</a>
+        <a href="#lineage" data-zh="演化关联图">Lineage</a>
+        <a href="#landscape" data-zh="趋势矩阵">Analytics</a>
+        <a href="#explorer" data-zh="交互检索">Explorer</a>
+        <a href="#playbook" data-zh="选型指南">Playbook</a>
+        <a href="#series" data-zh="OPD 系列">Series</a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-toggle" aria-label="Language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="zh" aria-pressed="false">中文</button>
+        </div>
+        <div class="more-research" id="more-research">
+          <button type="button" class="more-research-toggle" id="more-research-toggle" aria-expanded="false" aria-controls="more-research-links">
+            <span data-zh="更多研究">More research</span>
+            <svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <nav class="more-research-links" id="more-research-links" aria-label="WorldBench OPD Series" hidden>
+            <a href="../"><span>Rethinking-OPD-DM Paper</span><span aria-hidden="true">←</span></a>
+            <a href="https://danceopd.github.io/" target="_blank" rel="noopener noreferrer"><span>DanceOPD</span><span aria-hidden="true">↗</span></a>
+            <a href="https://diffusionopsd.github.io/" target="_blank" rel="noopener noreferrer"><span>DiffusionOPSD</span><span aria-hidden="true">↗</span></a>
+            <a href="https://worldbench.github.io/survey.html" target="_blank" rel="noopener noreferrer"><span>3D/4D World Survey</span><span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="wrap">
+      <section class="hero" id="top" aria-labelledby="hub-title">
+        <h1 id="hub-title" data-zh="扩散模型 On-Policy 蒸馏全景指南">Awesome Diffusion On-Policy Distillation</h1>
+        <p class="hero-subtitle" data-zh="聚焦扩散模型与流匹配的 On-Policy 蒸馏，围绕一个核心问题展开：<strong>究竟是谁生成了监督学生的状态与轨迹？</strong>这里收录了 <strong>94 篇</strong>逐篇核验原文与单位的扩散 OPD 与自蒸馏论文，覆盖图像、离散扩散语言模型、视频多模态以及 3D、机器人与语音。">A focused guide to <strong>On-Policy Distillation for Diffusion and Flow Models</strong>, built around one core question: <em>who generates the states and trajectories used to supervise the student?</em> It indexes <strong>94 audited papers</strong> spanning image generation, discrete diffusion language models, video, 3D, robotics, and audio.</p>
+
+        <div class="resource-links">
+          <a class="resource-link" href="../"><span data-zh="返回 Rethinking-OPD-DM">Back to Rethinking-OPD-DM</span></a>
+          <a class="resource-link primary" href="#paradigm"><svg aria-hidden="true"><use href="#icon-compass"></use></svg><span data-zh="OPD 范式闭环">OPD Loop</span></a>
+          <a class="resource-link" href="#lineage"><span data-zh="论文演化图">Lineage Graph</span></a>
+          <a class="resource-link" href="#explorer"><span data-zh="浏览全部论文">Browse Papers</span></a>
+          <a class="resource-link" href="https://github.com/worldbench/Rethinking-OPD-DM" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"></use></svg><span data-zh="GitHub 仓库">GitHub</span></a>
+        </div>
+
+        <div class="headline-stats" id="headline-stats" aria-label="Catalog statistics"></div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BAND 1: INTERACTIVE OPD PARADIGM & OPTIMIZATION BLUEPRINT           -->
+    <!-- =================================================================== -->
+    <section class="paradigm-band" id="paradigm" aria-labelledby="paradigm-heading">
+      <div class="paradigm-card">
+        <div class="lineage-head">
+          <div>
+            <h2 id="paradigm-heading" data-zh="扩散模型 On-Policy 蒸馏闭环：每类优化改在哪一步？">The Diffusion OPD Loop: Where Every Optimization Fits</h2>
+            <p data-zh="把扩散模型 On-Policy 蒸馏拆成 6 个训练环节，将 94 篇论文的核心改进直接挂到对应步骤上。点任意模块或胶囊，看具体做法和对应论文。">Splits diffusion on-policy distillation into 6 training stages and maps 18 optimization ideas from all 94 papers directly onto the stage they change. Click any stage or pill to inspect the mechanism and papers.</p>
+          </div>
+          <div class="segmented" id="paradigm-lens-tabs" aria-label="Paradigm modality lens">
+            <button type="button" data-plens="all" aria-pressed="true" data-zh="扩散全景">All Diffusion</button>
+            <button type="button" data-plens="image_flow" aria-pressed="false" data-zh="图像与流匹配">Image &amp; Flow</button>
+            <button type="button" data-plens="video_rob" aria-pressed="false" data-zh="视频 · 3D · 机器人">Video · 3D · VLA</button>
+            <button type="button" data-plens="dlm" aria-pressed="false" data-zh="离散 dLLM">Discrete dLLM</button>
+          </div>
+        </div>
+
+        <div class="paradigm-canvas-wrap" id="paradigm-canvas-wrap"></div>
+        <div class="paradigm-detail" id="paradigm-detail"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAND 2: FULL-WIDTH INTERACTIVE LINEAGE GRAPH                        -->
+    <!-- =================================================================== -->
+    <section class="lineage-band" id="lineage" aria-labelledby="lineage-heading">
+      <div class="lineage-card">
+        <div class="lineage-head">
+          <div>
+            <h2 id="lineage-heading" data-zh="94 篇扩散 OPD 论文是怎么一步步演化过来的">How 94 Diffusion OPD Papers Build on Each Other</h2>
+            <p data-zh="每个节点都带原文核验的单位徽章和监督方式色条；实线是同领域延续，虚线是跨模态借鉴。默认展示 45 篇代表作，可一键切到全部 94 篇或单个方向。">Each node shows its verified institution badge and supervision color bar. Solid arrows trace within-field extensions; dashed arrows trace cross-modality transfers. Switch freely between 45 core papers, all 94 papers, or a single track.</p>
+          </div>
+          <button type="button" class="mini-btn" id="open-atlas-fullscreen" style="padding:7px 13px;font-size:12px" data-zh="全屏放大">Fullscreen</button>
+        </div>
+
+        <div class="lineage-toolbar">
+          <div class="segmented" id="lineage-focus-tabs" aria-label="Lineage view selector">
+            <button type="button" data-lfocus="core" aria-pressed="true" data-zh="45 篇核心代表">45 Core Papers</button>
+            <button type="button" data-lfocus="all" aria-pressed="false" data-zh="全部 94 篇">All 94 Papers</button>
+            <button type="button" data-lfocus="image_flow" aria-pressed="false" data-zh="图像流匹配 · 34">Image &amp; Flow · 34</button>
+            <button type="button" data-lfocus="discrete_dlm" aria-pressed="false" data-zh="离散 dLLM · 19">Discrete dLLM · 19</button>
+            <button type="button" data-lfocus="video_mm" aria-pressed="false" data-zh="视频多模态 · 16">Video &amp; MM · 16</button>
+            <button type="button" data-lfocus="robotics_3d_audio" aria-pressed="false" data-zh="3D·机器人·语音 · 25">3D · VLA · Audio · 25</button>
+          </div>
+
+          <div class="lineage-legend">
+            <div class="lineage-jump-wrap">
+              <input type="search" id="lineage-jump-input" list="lineage-paper-datalist" placeholder="Jump to any of 94 papers..." data-placeholder-zh="输入论文名快速定位..." aria-label="Jump to paper in lineage graph">
+              <datalist id="lineage-paper-datalist"></datalist>
+            </div>
+            <span><span class="edge-sample solid"></span><span data-zh="同方向延续">Direct</span></span>
+            <span><span class="edge-sample dashed"></span><span data-zh="跨模态迁移">Cross-field</span></span>
+            <label class="check-pill" style="padding:4px 9px;font-size:11.5px">
+              <input type="checkbox" id="toggle-bridges" checked>
+              <span data-zh="显示跨模态连线">Cross-field lines</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="lineage-canvas-wrap" id="lineage-canvas-wrap"></div>
+        <div class="lineage-inspector" id="lineage-inspector"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- EDITORIAL BODY GRID                                                 -->
+    <!-- =================================================================== -->
+    <div class="body-grid">
+      <aside class="contents" aria-label="Contents">
+        <p class="contents-title" data-zh="目录">CONTENTS</p>
+        <a href="#paradigm"><b data-zh="OPD 范式闭环">OPD Loop</b></a>
+        <a href="#lineage"><b data-zh="论文演化图">Lineage Graph</b></a>
+        <a href="#landscape"><b data-zh="趋势与分布">Analytics</b></a>
+        <a href="#explorer"><b data-zh="检索全部论文">Paper Explorer</b></a>
+        <a href="#playbook"><b data-zh="实战选型指南">Playbook</b></a>
+        <a href="#series"><b data-zh="WorldBench 系列">OPD Series</b></a>
+        <a href="#surveys"><b data-zh="相关综述与对照">Surveys &amp; Refs</b></a>
+        <a href="#axes"><b data-zh="审读维度与贡献">Axes &amp; PRs</b></a>
+      </aside>
+
+      <article>
+        <noscript><p class="callout">Enable JavaScript to use the interactive charts, filters, and playbook.</p></noscript>
+
+        <!-- 01 / ANALYTICS & SUPERVISION SUPPORT -->
+        <section class="article-section" id="landscape">
+          <h2 data-zh="四类监督支撑、增长趋势与目标函数分布">Supervision supports, growth curve &amp; objectives</h2>
+          <p class="section-lead" data-zh="一个方法并不会因为在线训练、少步采样或从学生采样就自动算作 On-Policy 蒸馏。点下方任意卡片、柱子、气泡或进度条，都可以直接筛选下面的论文库。">An algorithm is not on-policy distillation simply because it trains online or uses fewer steps. Click any card, bar, bubble, or objective below to filter the paper list.</p>
+
+          <div class="support-grid" id="support-grid"></div>
+
+          <!-- Timeline + Cumulative Curve -->
+          <div class="chart-card">
+            <div class="chart-top">
+              <div>
+                <p class="chart-title" data-zh="2026 年扩散模型 OPD 论文月度增长趋势">Monthly growth of Diffusion OPD papers in 2026</p>
+              </div>
+            </div>
+            <div class="controls">
+              <div class="segmented" id="timeline-mode" aria-label="Timeline grouping">
+                <button type="button" data-group="modality" aria-pressed="true" data-zh="按模态堆叠">By modality</button>
+                <button type="button" data-group="support" aria-pressed="false" data-zh="按监督方式堆叠">By supervision</button>
+              </div>
+            </div>
+            <div class="legend" id="timeline-legend"></div>
+            <div class="chart" id="timeline-chart"></div>
+          </div>
+
+          <!-- Support by Modality Bubble Matrix -->
+          <div class="chart-card">
+            <div class="chart-top">
+              <div>
+                <p class="chart-title" data-zh="不同模态都在哪里监督学生">Where supervision happens across modalities</p>
+              </div>
+            </div>
+            <div class="chart" id="matrix-chart"></div>
+          </div>
+
+          <!-- Objective Distribution Progress Bars -->
+          <div class="chart-card">
+            <div class="chart-top">
+              <div>
+                <p class="chart-title" data-zh="94 篇论文最常用的损失函数与机制">Most common loss functions &amp; mechanisms across 94 papers</p>
+              </div>
+            </div>
+            <div class="obj-bars" id="objective-bars"></div>
+          </div>
+        </section>
+
+        <!-- 02 / INTERACTIVE EXPLORER -->
+        <section class="article-section" id="explorer">
+          <h2 data-zh="浏览与检索全部 94 篇扩散 OPD 论文">Browse &amp; search all 94 Diffusion OPD papers</h2>
+          <p class="section-lead" data-zh="每篇论文都核验了原文首页单位、核验深度与发表会议，可按研究单位、模态方向、监督方式和损失函数组合筛选。">Every paper includes its page-1 verified institution, audit depth, and venue. Filter by institution, track, supervision type, or loss objective.</p>
+
+          <div class="explorer-shell">
+            <div class="explorer-bar">
+              <div class="explorer-row">
+                <div class="segmented" id="track-tabs" aria-label="Track filter">
+                  <button type="button" data-track="all" aria-pressed="true" data-zh="全部 94">All 94</button>
+                  <button type="button" data-track="image_flow" aria-pressed="false" data-zh="图像流匹配">Image &amp; Flow</button>
+                  <button type="button" data-track="discrete_dlm" aria-pressed="false" data-zh="离散 dLLM">Discrete dLLM</button>
+                  <button type="button" data-track="video_mm" aria-pressed="false" data-zh="视频多模态">Video &amp; MM</button>
+                  <button type="button" data-track="robotics_3d_audio" aria-pressed="false" data-zh="3D · VLA · 语音">3D · VLA · Audio</button>
+                  <button type="button" data-track="worldbench" aria-pressed="false" data-zh="WorldBench">WorldBench</button>
+                </div>
+                <div class="segmented" id="view-toggle" aria-label="View mode" style="margin-left:auto">
+                  <button type="button" data-view="cards" aria-pressed="true" data-zh="卡片视图">Cards</button>
+                  <button type="button" data-view="table" aria-pressed="false" data-zh="表格视图">Table</button>
+                </div>
+              </div>
+
+              <div class="explorer-row">
+                <div class="search-box">
+                  <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+                  <input type="search" id="search-input" placeholder="Search title, model, author, institution, arXiv ID, or mechanism..." data-placeholder-zh="搜索论文标题、方法名、作者、研究单位、arXiv 号或关键词..." aria-label="Search papers">
+                  <button type="button" class="search-clear" id="search-clear" hidden aria-label="Clear search"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                </div>
+                <select class="filter-select" id="filter-org" aria-label="Filter by institution"></select>
+                <select class="filter-select" id="filter-modality" aria-label="Filter by modality"></select>
+              </div>
+
+              <div class="explorer-row">
+                <select class="filter-select" id="filter-support" aria-label="Filter by supervision support"></select>
+                <select class="filter-select" id="filter-objective" aria-label="Filter by objective"></select>
+                <select class="filter-select" id="filter-evidence" aria-label="Filter by evidence level"></select>
+                <select class="filter-select" id="filter-sort" aria-label="Sort order"></select>
+                <label class="check-pill">
+                  <input type="checkbox" id="filter-code">
+                  <span data-zh="仅看开源代码">Code only</span>
+                </label>
+                <button type="button" class="reset-btn" id="reset-filters" data-zh="重置筛选">Reset filters</button>
+              </div>
+            </div>
+
+            <div class="explorer-status">
+              <div id="result-count"></div>
+              <div class="active-filters" id="active-filters"></div>
+            </div>
+
+            <div id="explorer-output"></div>
+          </div>
+        </section>
+
+        <!-- 03 / INTERACTIVE PLAYBOOK -->
+        <section class="article-section" id="playbook">
+          <h2 data-zh="按你的场景挑选合适的 OPD 方案">Which OPD method fits your setup?</h2>
+          <p class="section-lead" data-zh="按模型模态、教师条件和算力约束点选下面四个问题，直接给出对应推荐方法和避坑提醒。">Pick your modality, teacher setup, and compute budget below for concrete method recommendations and guardrails.</p>
+
+          <div class="playbook-grid">
+            <div class="playbook-controls" id="playbook-controls">
+              <div class="pb-group">
+                <label data-zh="1. 模型模态">1. Diffusion Modality</label>
+                <div class="segmented" data-pb="domain">
+                  <button type="button" data-val="image_flow" aria-pressed="true" data-zh="图像与编辑流">Image &amp; Edit Flow</button>
+                  <button type="button" data-val="video" aria-pressed="false" data-zh="视频与多模态">Video &amp; World</button>
+                  <button type="button" data-val="dlm" aria-pressed="false" data-zh="离散扩散 dLLM">Discrete dLLM</button>
+                  <button type="button" data-val="vla" aria-pressed="false" data-zh="3D · 机器人 · 语音">3D · VLA · Audio</button>
+                </div>
+              </div>
+              <div class="pb-group">
+                <label data-zh="2. 教师来源">2. Teacher Source</label>
+                <div class="segmented" data-pb="teacher">
+                  <button type="button" data-val="multi" aria-pressed="true" data-zh="多冻结专家">Multi-Teacher</button>
+                  <button type="button" data-val="single" aria-pressed="false" data-zh="单强教师或跨尺度">Single or Cross-Scale</button>
+                  <button type="button" data-val="self" aria-pressed="false" data-zh="无外师自蒸馏">Self or Reward Only</button>
+                </div>
+              </div>
+              <div class="pb-group">
+                <label data-zh="3. 预算侧重">3. Budget Priority</label>
+                <div class="segmented" data-pb="budget">
+                  <button type="button" data-val="time" aria-pressed="true" data-zh="等算力提速优先">Equal GPU-Time</button>
+                  <button type="button" data-val="data" aria-pressed="false" data-zh="等数据质量优先">Equal Data</button>
+                  <button type="button" data-val="edit" aria-pressed="false" data-zh="图像编辑前缀高效">Edit Prefix Efficiency</button>
+                </div>
+              </div>
+              <div class="pb-group">
+                <label data-zh="4. 是否有在线奖励服务">4. Online Reward Available?</label>
+                <div class="segmented" data-pb="reward">
+                  <button type="button" data-val="no" aria-pressed="true" data-zh="否，仅冻结教师">No, frozen only</button>
+                  <button type="button" data-val="yes" aria-pressed="false" data-zh="是，可在线打分">Yes, online reward</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="playbook-result" id="playbook-result" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 04 / WORLDBENCH OPD SERIES -->
+        <section class="article-section" id="series">
+          <h2 data-zh="WorldBench 扩散 OPD 系列开源工作">WorldBench OPD series &amp; open assets</h2>
+          <p class="section-lead" data-zh="我们在同一评测协议下开源了 PrefixOPD、DanceOPD 与 DiffusionOPSD 的完整代码、基准与权重，方便直接对比复现。">Open-source recipes, released checkpoints, and benchmarks from our diffusion OPD series under one shared evaluation harness.</p>
+
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <div class="pillar-head">
+                <h3 style="margin:0">Rethinking-OPD-DM · PrefixOPD</h3>
+                <img src="../assets_common/logos/nus.png" alt="NUS" title="National University of Singapore">
+              </div>
+              <p data-zh="在 SD3.5-M 和 Z-Image 两个骨干、13 条评测路线上系统拆解扩散 OPD 机制；PrefixOPD 少用 44.5% 活跃训练时间，同时让三路线编辑均分提升 15.5%。">Mechanistic study across 13 routes on SD3.5-M and Z-Image. PrefixOPD cuts active GPU-hours by <strong>44.5%</strong> while lifting the 3-route editing suite by <strong>15.5%</strong>.</p>
+              <div class="pillar-metrics">
+                <span class="pillar-metric" data-zh="78 个权重">78 Checkpoints</span>
+                <span class="pillar-metric" data-zh="33K 训练对">33K Pairs</span>
+                <span class="pillar-metric" data-zh="13 条路线">13 Routes</span>
+              </div>
+              <div class="pillar-links">
+                <a class="mini-btn arxiv" href="https://arxiv.org/abs/2611.39838" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-arxiv"></use></svg>arXiv</a>
+                <a class="mini-btn" href="../"><svg aria-hidden="true"><use href="#icon-globe"></use></svg><span data-zh="主论文页">Main Paper</span></a>
+                <a class="mini-btn code" href="https://github.com/worldbench/Rethinking-OPD-DM" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-head">
+                <h3 style="margin:0">DanceOPD</h3>
+                <img src="../assets_common/logos/seed.png" alt="ByteDance Seed" title="ByteDance Seed · NUS" style="height:13px">
+              </div>
+              <p data-zh="把每种专家能力当成独立路由的速度场，在学生轨迹的低噪声点上用单次速度 MSE 监督，轻量合并文生图、编辑与风格能力。">Treats each specialist as a routed velocity field, supervising one low-noise student state with velocity MSE and leading equal-time budgets in 3 of 4 settings.</p>
+              <div class="pillar-metrics">
+                <span class="pillar-metric" data-zh="单点稀疏查询">Single Sparse Query</span>
+                <span class="pillar-metric" data-zh="等算力 3/4 领先">3 of 4 Equal-Time</span>
+              </div>
+              <div class="pillar-links">
+                <a class="mini-btn arxiv" href="https://arxiv.org/abs/2606.27377" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-arxiv"></use></svg>arXiv</a>
+                <a class="mini-btn" href="https://danceopd.github.io/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-globe"></use></svg><span data-zh="项目主页">Project</span></a>
+                <a class="mini-btn code" href="https://github.com/worldbench/DanceOPD" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-head">
+                <h3 style="margin:0">DiffusionOPSD</h3>
+                <img src="../assets_common/logos/seed.png" alt="ByteDance Seed" title="ByteDance Seed" style="height:13px">
+              </div>
+              <p data-zh="不需要额外任务教师，用可微奖励梯度在行为策略状态上直接造出有界正负干净目标并做解耦拟合，实现扩散模型自蒸馏。">Builds bounded positive and negative clean targets from differentiable reward gradients on behavior-policy rollouts, removing the need for a separate task teacher.</p>
+              <div class="pillar-metrics">
+                <span class="pillar-metric" data-zh="无需外师">Teacher-Free</span>
+                <span class="pillar-metric" data-zh="有界正负目标">Bounded Targets</span>
+              </div>
+              <div class="pillar-links">
+                <a class="mini-btn arxiv" href="https://arxiv.org/abs/2608.24646" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-arxiv"></use></svg>arXiv</a>
+                <a class="mini-btn" href="https://diffusionopsd.github.io/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-globe"></use></svg><span data-zh="项目主页">Project</span></a>
+                <a class="mini-btn code" href="https://github.com/worldbench/DiffusionOPSD" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 / SURVEYS, CANDIDATES & BOUNDARY REFS -->
+        <section class="article-section" id="surveys">
+          <h2 data-zh="相关综述与相邻方法对照">Related surveys &amp; adjacent methods</h2>
+          <p class="section-lead" data-zh="相关综述、待核验线索，以及像 DMD、Self Forcing、渐进蒸馏、一致性模型、Flow-GRPO 这类相邻但并非严格 OPD 的工作单独列出，不混入 94 篇主目录。">Related surveys, pending leads, and adjacent paradigms — such as DMD, Self Forcing, Progressive Distillation, Consistency Models, and Flow-GRPO — are listed separately from the 94 primary OPD papers.</p>
+
+          <div class="chart-card">
+            <div class="controls">
+              <div class="segmented" id="ref-tabs" aria-label="Reference category">
+                <button type="button" data-ref="surveys" aria-pressed="true" data-zh="7 篇相关综述">7 Related Surveys</button>
+                <button type="button" data-ref="candidates" aria-pressed="false" data-zh="1 篇待核验线索">1 More Lead</button>
+                <button type="button" data-ref="foundations" aria-pressed="false" data-zh="16 篇相邻奠基工作">16 Related Foundations</button>
+              </div>
+            </div>
+            <div id="ref-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 06 / COMPARISON AXES, OPEN QUESTIONS & CONTRIBUTION -->
+        <section class="article-section" id="axes">
+          <h2 data-zh="审读维度、开放问题与如何补充论文">Audit axes, open questions &amp; how to contribute</h2>
+          <p class="section-lead" data-zh="网页和 GitHub README 共用同一份结构化目录。补充新论文或纠错时，只需要提 PR 改目录文件并跑一行同步脚本。">Both the GitHub README and this page are generated from one structured catalog. To add a paper or fix an entry, edit the catalog and run one sync command.</p>
+
+          <div class="chart-card">
+            <div class="chart-top">
+              <div>
+                <p class="chart-title" data-zh="判断一篇论文是不是严格 OPD 的 6 个问题">Six questions for auditing any OPD method</p>
+              </div>
+            </div>
+            <div class="table-scroll" id="axes-table-wrap"></div>
+          </div>
+
+          <h3 data-zh="开放研究问题">Open research questions</h3>
+          <ol class="question-list" id="open-questions-list"></ol>
+
+          <h3 data-zh="如何提交新论文或勘误">How to contribute a paper or correction</h3>
+          <div class="citation">
+            <div class="citation-head">
+              <span class="citation-lang">SHELL · SYNC WORKFLOW</span>
+              <button type="button" class="copy-button" id="copy-sync-cmd" data-zh="复制命令">Copy</button>
+            </div>
+            <pre id="sync-cmd-pre"># 1. Add or update an entry in literature.json (include paper URL, affiliation, lineage edges &amp; evidence level)
+# 2. Regenerate README.md and docs/assets/opd-hub/data.js in one command:
+python3 scripts/sync_hub.py
+
+# 3. Verify zero drift before opening a Pull Request:
+python3 scripts/sync_hub.py --check</pre>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span style="display:inline-flex;align-items:center;gap:8px">
+        <img src="../assets_common/logos/worldbench-circle.png" alt="WorldBench" style="width:18px;height:18px;border-radius:50%">
+        <span data-zh="Awesome Diffusion On-Policy Distillation · WorldBench 维护 · 由 literature.json 单一数据源驱动">Awesome Diffusion On-Policy Distillation · Curated by WorldBench · Single-source driven by <code>literature.json</code></span>
+      </span>
+      <span id="footer-updated"></span>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+  <div class="tip" id="chart-tip" hidden role="tooltip"></div>
+
+  <!-- Fullscreen Paradigm Atlas Dialog -->
+  <dialog class="atlas-dialog" id="atlas-dialog" role="dialog" aria-modal="true" aria-labelledby="atlas-dialog-title">
+    <div class="atlas-dialog-head">
+      <span id="atlas-dialog-title" data-zh="94 篇扩散 OPD 论文全景演化图">Diffusion OPD Lineage Graph · 94 Papers</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="mini-btn" id="atlas-zoom-100">100%</button>
+        <button type="button" class="mini-btn" id="atlas-zoom-130">135%</button>
+        <button type="button" class="mini-btn" id="atlas-zoom-170">170%</button>
+        <button type="button" class="mini-btn" id="atlas-close-btn" data-zh="关闭">Close</button>
+      </div>
+    </div>
+    <div class="atlas-dialog-body" id="atlas-dialog-body"></div>
+  </dialog>
+
+  <!-- BibTeX Modal -->
+  <dialog class="bib-dialog" id="bib-dialog" role="dialog" aria-modal="true" aria-labelledby="bib-dialog-title">
+    <div class="bib-dialog-head">
+      <span id="bib-dialog-title">BibTeX</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="copy-button" id="bib-copy-btn" data-zh="复制 BibTeX">Copy BibTeX</button>
+        <button type="button" class="mini-btn" id="bib-close-btn" data-zh="关闭">Close</button>
+      </div>
+    </div>
+    <div class="bib-dialog-body">
+      <pre id="bib-dialog-code"></pre>
+    </div>
+  </dialog>
+</body>
+</html>
