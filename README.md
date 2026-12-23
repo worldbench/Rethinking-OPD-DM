@@ -41,6 +41,9 @@
   <a href="https://worldbench.github.io/Rethinking-OPD-DM/">
     <img src="https://img.shields.io/badge/Project-Page-3B82F6?style=for-the-badge&logo=githubpages&logoColor=white" alt="Project Page">
   </a>
+  <a href="https://worldbench.github.io/Rethinking-OPD-DM/survey/">
+    <img src="https://img.shields.io/badge/OPD_in_DM-Interactive_Survey-0F766E?style=for-the-badge&logo=bookstack&logoColor=white" alt="OPD in DM">
+  </a>
   <a href="https://github.com/worldbench/Rethinking-OPD-DM">
     <img src="https://img.shields.io/badge/Code-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Code">
   </a>
@@ -59,6 +62,7 @@
 </p>
 
 <p align="center">
+  <a href="#-opd-in-dm">OPD in DM</a> •
   <a href="#-open-source-release">Open-Source Assets</a> •
   <a href="#-method-prefixopd">PrefixOPD</a> •
   <a href="#-main-results">Main Results</a> •
@@ -100,6 +104,18 @@ Grounded in these mechanisms, we propose **PrefixOPD**, coupling task-asymmetric
 - **Asymmetric Prefix OPD (`prefixopd`):** Places T2I queries at low-noise late steps ($5.75\times$ wider $|\Delta\sigma_k|$) and editing queries at step $k=1$ ($80.2\%$ edit direction), truncates rollouts after $k_{\max}$ (exactly preserving the corresponding full-rollout stop-gradient update for causal, suffix-independent queries), and applies $25\%$ initialization-referenced extrapolation ($\tilde{u}_k = u_k + 0.25(u_k - b_k)$).
 - **Unified Multi-Method Trainer:** Native implementations of **`prefixopd`**, **`danceopd`**, **`diffusionopd`**, and **`flowopd`** (Flow-OPD) sharing explicit task routing, rank-32 LoRA training, and clean multi-image conditioning (up to 10 references) on both **SD3.5-Medium** and **original non-Turbo Z-Image**.
 - **Full Open-Source Ecosystem on Hugging Face:** **78 checkpoints** (48 SFT/RL specialist teachers, 20 OPD students, 10 reward & joint-RL policies), **33,000 paired training samples** across 11 routes, and a **13-route / 1,300-sample benchmark** with pinned judging metadata and native Q-Judger / GPT evaluation.
+
+---
+
+## 🗺️ OPD in DM
+
+We also maintain an interactive survey tracking 94 on-policy distillation papers across image diffusion, discrete diffusion language models, video and world models, and 3D, robotics, and audio. Click the lineage map below to open the interactive [OPD in DM](https://worldbench.github.io/Rethinking-OPD-DM/survey/) page with full paper cards, interactive paradigm loop, institution filters, and code links.
+
+<div align="center">
+  <a href="https://worldbench.github.io/Rethinking-OPD-DM/survey/">
+    <img src="assets/opd_in_dm_lineage.png" width="96%" alt="OPD in DM Lineage Graph — click to open interactive survey">
+  </a>
+</div>
 
 ---
 
